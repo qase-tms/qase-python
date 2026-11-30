@@ -30,6 +30,7 @@ from qase.api_client_v1.models.test_case_params import TestCaseParams
 from qase.api_client_v1.models.test_step import TestStep
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TestCase(BaseModel):
     """
@@ -62,11 +63,11 @@ class TestCase(BaseModel):
     tags: Optional[List[TagValue]] = None
     member_id: Optional[StrictInt] = Field(default=None, description="Deprecated, use `author_id` instead.")
     author_id: Optional[StrictInt] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    deleted: Optional[StrictStr] = None
-    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.")
-    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.")
+    created_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    updated_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    deleted: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59.000000Z"]})
+    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.", json_schema_extra={"examples": ["2021-12-30T19:23:59.000000Z"]})
+    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.", json_schema_extra={"examples": ["2021-12-30T19:23:59.000000Z"]})
     external_issues: Optional[List[ExternalIssue]] = None
     __properties: ClassVar[List[str]] = ["id", "position", "title", "description", "preconditions", "postconditions", "severity", "priority", "type", "layer", "is_flaky", "behavior", "automation", "isManual", "isToBeAutomated", "status", "milestone_id", "suite_id", "custom_fields", "attachments", "steps_type", "steps", "params", "parameters", "tags", "member_id", "author_id", "created_at", "updated_at", "deleted", "created", "updated", "external_issues"]
 
@@ -81,7 +82,8 @@ class TestCase(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -93,8 +95,7 @@ class TestCase(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -123,22 +124,19 @@ class TestCase(BaseModel):
         _items = []
         if self.custom_fields:
             for _item_custom_fields in self.custom_fields:
-                if _item_custom_fields:
-                    _items.append(_item_custom_fields.to_dict())
+                _items.append(_item_custom_fields.to_dict() if _item_custom_fields is not None else None)
             _dict['custom_fields'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in attachments (list)
         _items = []
         if self.attachments:
             for _item_attachments in self.attachments:
-                if _item_attachments:
-                    _items.append(_item_attachments.to_dict())
+                _items.append(_item_attachments.to_dict() if _item_attachments is not None else None)
             _dict['attachments'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in steps (list)
         _items = []
         if self.steps:
             for _item_steps in self.steps:
-                if _item_steps:
-                    _items.append(_item_steps.to_dict())
+                _items.append(_item_steps.to_dict() if _item_steps is not None else None)
             _dict['steps'] = _items
         # override the default output from pydantic by calling `to_dict()` of params
         if self.params:
@@ -147,22 +145,19 @@ class TestCase(BaseModel):
         _items = []
         if self.parameters:
             for _item_parameters in self.parameters:
-                if _item_parameters:
-                    _items.append(_item_parameters.to_dict())
+                _items.append(_item_parameters.to_dict() if _item_parameters is not None else None)
             _dict['parameters'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
         if self.tags:
             for _item_tags in self.tags:
-                if _item_tags:
-                    _items.append(_item_tags.to_dict())
+                _items.append(_item_tags.to_dict() if _item_tags is not None else None)
             _dict['tags'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in external_issues (list)
         _items = []
         if self.external_issues:
             for _item_external_issues in self.external_issues:
-                if _item_external_issues:
-                    _items.append(_item_external_issues.to_dict())
+                _items.append(_item_external_issues.to_dict() if _item_external_issues is not None else None)
             _dict['external_issues'] = _items
         # set to None if description (nullable) is None
         # and model_fields_set contains the field

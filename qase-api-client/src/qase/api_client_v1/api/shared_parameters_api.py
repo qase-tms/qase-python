@@ -25,7 +25,6 @@ from qase.api_client_v1.models.shared_parameter_list_response import SharedParam
 from qase.api_client_v1.models.shared_parameter_response import SharedParameterResponse
 from qase.api_client_v1.models.shared_parameter_update import SharedParameterUpdate
 from qase.api_client_v1.models.uuid_response import UuidResponse
-from qase.api_client_v1.models.uuid_response1 import UuidResponse1
 
 from qase.api_client_v1.api_client import ApiClient, RequestSerialized
 from qase.api_client_v1.api_response import ApiResponse
@@ -273,7 +272,7 @@ class SharedParametersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -290,7 +289,7 @@ class SharedParametersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -299,7 +298,7 @@ class SharedParametersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -309,7 +308,7 @@ class SharedParametersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -350,7 +349,7 @@ class SharedParametersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> UuidResponse1:
+    ) -> UuidResponse:
         """Delete shared parameter
 
         Delete shared parameter along with all its usages in test cases and reviews.
@@ -388,7 +387,7 @@ class SharedParametersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UuidResponse1",
+            '200': "UuidResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -422,7 +421,7 @@ class SharedParametersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[UuidResponse1]:
+    ) -> ApiResponse[UuidResponse]:
         """Delete shared parameter
 
         Delete shared parameter along with all its usages in test cases and reviews.
@@ -460,7 +459,7 @@ class SharedParametersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UuidResponse1",
+            '200': "UuidResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -532,7 +531,7 @@ class SharedParametersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UuidResponse1",
+            '200': "UuidResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -562,7 +561,7 @@ class SharedParametersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -579,7 +578,7 @@ class SharedParametersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -835,7 +834,7 @@ class SharedParametersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -852,7 +851,7 @@ class SharedParametersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1161,7 +1160,7 @@ class SharedParametersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1196,7 +1195,7 @@ class SharedParametersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1244,7 +1243,7 @@ class SharedParametersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> UuidResponse1:
+    ) -> UuidResponse:
         """Update shared parameter
 
 
@@ -1284,7 +1283,7 @@ class SharedParametersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UuidResponse1",
+            '200': "UuidResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -1319,7 +1318,7 @@ class SharedParametersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[UuidResponse1]:
+    ) -> ApiResponse[UuidResponse]:
         """Update shared parameter
 
 
@@ -1359,7 +1358,7 @@ class SharedParametersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UuidResponse1",
+            '200': "UuidResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -1434,7 +1433,7 @@ class SharedParametersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "UuidResponse1",
+            '200': "UuidResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -1465,7 +1464,7 @@ class SharedParametersApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1484,7 +1483,7 @@ class SharedParametersApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1493,7 +1492,7 @@ class SharedParametersApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1503,7 +1502,7 @@ class SharedParametersApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

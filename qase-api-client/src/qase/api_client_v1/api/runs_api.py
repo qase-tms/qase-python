@@ -21,6 +21,7 @@ from typing import Optional
 from typing_extensions import Annotated
 from qase.api_client_v1.models.base_response import BaseResponse
 from qase.api_client_v1.models.id_response import IdResponse
+from qase.api_client_v1.models.run_complete_response import RunCompleteResponse
 from qase.api_client_v1.models.run_create import RunCreate
 from qase.api_client_v1.models.run_external_issues import RunExternalIssues
 from qase.api_client_v1.models.run_list_response import RunListResponse
@@ -64,10 +65,10 @@ class RunsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> BaseResponse:
+    ) -> RunCompleteResponse:
         """Complete a specific run
 
-        This method allows to complete a specific run. 
+        This method allows to complete a specific run.  `result.completion` is `pending_complete` while bulk results for the run are still in the queue: the run completes after the last of them. Otherwise it is the status of the finished run (`passed`, `failed`, `aborted`), the same value as `status_text` of the run. 
 
         :param code: Code of project, where to search entities. (required)
         :type code: str
@@ -105,7 +106,7 @@ class RunsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BaseResponse",
+            '200': "RunCompleteResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -141,10 +142,10 @@ class RunsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[BaseResponse]:
+    ) -> ApiResponse[RunCompleteResponse]:
         """Complete a specific run
 
-        This method allows to complete a specific run. 
+        This method allows to complete a specific run.  `result.completion` is `pending_complete` while bulk results for the run are still in the queue: the run completes after the last of them. Otherwise it is the status of the finished run (`passed`, `failed`, `aborted`), the same value as `status_text` of the run. 
 
         :param code: Code of project, where to search entities. (required)
         :type code: str
@@ -182,7 +183,7 @@ class RunsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BaseResponse",
+            '200': "RunCompleteResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -221,7 +222,7 @@ class RunsApi:
     ) -> RESTResponseType:
         """Complete a specific run
 
-        This method allows to complete a specific run. 
+        This method allows to complete a specific run.  `result.completion` is `pending_complete` while bulk results for the run are still in the queue: the run completes after the last of them. Otherwise it is the status of the finished run (`passed`, `failed`, `aborted`), the same value as `status_text` of the run. 
 
         :param code: Code of project, where to search entities. (required)
         :type code: str
@@ -259,7 +260,7 @@ class RunsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BaseResponse",
+            '200': "RunCompleteResponse",
             '400': None,
             '401': None,
             '403': None,
@@ -291,7 +292,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -310,7 +311,7 @@ class RunsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -585,7 +586,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -604,7 +605,7 @@ class RunsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -613,7 +614,7 @@ class RunsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -623,7 +624,7 @@ class RunsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -889,7 +890,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -908,7 +909,7 @@ class RunsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1193,7 +1194,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1216,7 +1217,7 @@ class RunsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1592,7 +1593,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1645,7 +1646,7 @@ class RunsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -1917,7 +1918,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -1938,7 +1939,7 @@ class RunsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -1948,7 +1949,7 @@ class RunsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -2227,7 +2228,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2248,7 +2249,7 @@ class RunsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2257,7 +2258,7 @@ class RunsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -2267,7 +2268,7 @@ class RunsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
@@ -2546,7 +2547,7 @@ class RunsApi:
 
         _path_params: Dict[str, str] = {}
         _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[
             str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
@@ -2567,7 +2568,7 @@ class RunsApi:
 
 
         # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
+        if not any(key.lower() == 'accept' for key in _header_params):
             _header_params['Accept'] = self.api_client.select_header_accept(
                 [
                     'application/json'
@@ -2576,7 +2577,7 @@ class RunsApi:
 
         # set the HTTP header `Content-Type`
         if _content_type:
-            _header_params['Content-Type'] = _content_type
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
         else:
             _default_content_type = (
                 self.api_client.select_header_content_type(
@@ -2586,7 +2587,7 @@ class RunsApi:
                 )
             )
             if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [
