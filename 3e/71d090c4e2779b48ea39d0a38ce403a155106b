@@ -1,0 +1,497 @@
+qase-api-client/docs/AttachmentsApi.md
+  s_69e611107e341c::t_277ce5f4ab31ae 318,337
+qase-api-client/docs/ResultListResponseAllOfResult.md
+  s_69e611107e341c::t_e7c35adebd593f 8-10
+qase-api-client/docs/RunCompleteResponse.md
+  s_69e611107e341c::t_bd03afbe677322 1,9,14,18-19,21,24-26
+qase-api-client/docs/RunCompleteResponseAllOfResult.md
+  s_69e611107e341c::t_489bea19cbae6e 1-29
+qase-api-client/docs/RunsApi.md
+  s_69e611107e341c::t_e045c7add4bd17 18,24-28,36,85
+qase-api-client/docs/SharedParametersApi.md
+  s_69e611107e341c::t_dccf59e05cfc45 99,111,158,355,366,415
+qase-api-client/pyproject.toml
+  s_69e611107e341c::t_b4e9ef55f8ce5d 7
+qase-api-client/src/qase/api_client_v1/__init__.py
+  s_69e611107e341c::t_5bb2f39964556f 164-165,387-388
+qase-api-client/src/qase/api_client_v1/api/attachments_api.py
+  s_69e611107e341c::t_4fb46ff08dc47a 273,290,549,566,841,864,920,997,1074,1140,1159,1168,1178
+qase-api-client/src/qase/api_client_v1/api/authors_api.py
+  s_69e611107e341c::t_18c57361167dce 271,288,586,617
+qase-api-client/src/qase/api_client_v1/api/cases_api.py
+  s_69e611107e341c::t_769dfdbd3720ec 294,313,322,332,601,620,629,639,908,927,936,946,1215,1234,1243,1253,1522,1541,1829,1852,2297,2370,2658,2679,2688,2698
+qase-api-client/src/qase/api_client_v1/api/configurations_api.py
+  s_69e611107e341c::t_e3ba6ad7ee349a 288,307,316,326,595,614,623,633,886,903
+qase-api-client/src/qase/api_client_v1/api/custom_fields_api.py
+  s_69e611107e341c::t_54f9ca548c91c5 275,292,301,311,564,581,840,857,1152,1183,1458,1477,1486,1496
+qase-api-client/src/qase/api_client_v1/api/defects_api.py
+  s_69e611107e341c::t_f9f6df73dc9077 292,311,320,330,596,615,887,906,1204,1233,1508,1527,1815,1836,1845,1855,2137,2158,2167,2177
+qase-api-client/src/qase/api_client_v1/api/environments_api.py
+  s_69e611107e341c::t_97da9efb399147 290,309,318,328,594,613,885,904,1215,1248,1533,1554,1563,1573
+qase-api-client/src/qase/api_client_v1/api/milestones_api.py
+  s_69e611107e341c::t_a575a2ddc96f15 290,309,318,328,594,613,885,904,1202,1231,1519,1540,1549,1559
+qase-api-client/src/qase/api_client_v1/api/plans_api.py
+  s_69e611107e341c::t_8f962301a37a98 290,309,318,328,594,613,885,904,1189,1214,1502,1523,1532,1542
+qase-api-client/src/qase/api_client_v1/api/projects_api.py
+  s_69e611107e341c::t_d93c18b90fa76a 275,292,301,311,564,581,840,857,1126,1149,1424,1443,1452,1462,1731,1750,1759,1769
+qase-api-client/src/qase/api_client_v1/api/results_api.py
+  s_69e611107e341c::t_a530f8b07d2017 306,327,336,346,631,652,661,671,950,971,1243,1262,1638,1691,1992,2015,2024,2034
+qase-api-client/src/qase/api_client_v1/api/reviews_api.py
+  s_69e611107e341c::t_ea2db0a70c85c0 296,315,324,334,606,625,634,644,916,935,1210,1229,1595,1644,1935,1956,1965,1975
+qase-api-client/src/qase/api_client_v1/api/runs_api.py
+  s_69e611107e341c::t_31b7a2e55810eb 24,68,71,109,145,148,186,225,263,295,314,589,608,617,627,893,912,1197,1220,1596,1649,1921,1942,1952,2231,2252,2261,2271,2550,2571,2580,2590
+qase-api-client/src/qase/api_client_v1/api/search_api.py
+  s_69e611107e341c::t_3276acdb75f10b 293,320
+qase-api-client/src/qase/api_client_v1/api/shared_parameters_api.py
+  s_69e611107e341c::t_573b76ce188aa9 275,292,301,311,352,390,424,462,534,564,581,837,854,1163,1198,1246,1286,1321,1361,1436,1467,1486,1495,1505
+qase-api-client/src/qase/api_client_v1/api/shared_steps_api.py
+  s_69e611107e341c::t_56d2aab87f19a0 290,309,318,328,594,613,885,904,1202,1231,1516,1537,1546,1556
+qase-api-client/src/qase/api_client_v1/api/suites_api.py
+  s_69e611107e341c::t_d320549807b262 291,310,319,329,608,629,638,648,914,933,1231,1260,1548,1569,1578,1588
+qase-api-client/src/qase/api_client_v1/api/system_fields_api.py
+  s_69e611107e341c::t_0c744cb8b6980f 251,266
+qase-api-client/src/qase/api_client_v1/api/users_api.py
+  s_69e611107e341c::t_f7f703167c4903 256,273,530,553
+qase-api-client/src/qase/api_client_v1/api_client.py
+  s_6a88646be7ff57::t_dccc4c5b99d6c8 27,72,107-110,114,117-118,129-144,212,214,333-338,343,409-420,422,424,471-476,507-508,525-526,530-533,544-546,551-557,576-577,580-583,594-596,599-600,736-746,749
+qase-api-client/src/qase/api_client_v1/configuration.py
+  s_69e611107e341c::t_5856f3fe8bfce2 19,22-23,163-164,172-183,223,227-239,309,327,330,335,337-355,358-363,370,372,376,380,389-392,397,399,536-537,657-676
+qase-api-client/src/qase/api_client_v1/models/__init__.py
+  s_69e611107e341c::t_58df4b67788f50 131-132
+qase-api-client/src/qase/api_client_v1/models/attachment.py
+  s_69e611107e341c::t_fc8f6b41e991f6 25,38-39,51
+qase-api-client/src/qase/api_client_v1/models/attachment_get.py
+  s_69e611107e341c::t_c893c9c33877d8 25,41-42,54
+qase-api-client/src/qase/api_client_v1/models/attachment_hash.py
+  s_69e611107e341c::t_b431b69402448d 25,39-40,52
+qase-api-client/src/qase/api_client_v1/models/attachment_list_response.py
+  s_69e611107e341c::t_959ec29e797afc 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/attachment_list_response_all_of_result.py
+  s_69e611107e341c::t_2000978702502c 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/attachment_response.py
+  s_69e611107e341c::t_e3d269307997da 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/attachment_uploads_response.py
+  s_69e611107e341c::t_bc48464b23bcbc 26,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/attachmentupload.py
+  s_69e611107e341c::t_47f7fb568c390f 25,40-41,53
+qase-api-client/src/qase/api_client_v1/models/author.py
+  s_69e611107e341c::t_7a366e721b2f90 26,43-44,56
+qase-api-client/src/qase/api_client_v1/models/author_list_response.py
+  s_69e611107e341c::t_a578a3645c3937 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/author_list_response_all_of_result.py
+  s_69e611107e341c::t_ee578d1bdc90b5 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/author_response.py
+  s_69e611107e341c::t_931435eb6a2d7a 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/base_response.py
+  s_69e611107e341c::t_f43d719101a406 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/bulk200_response.py
+  s_69e611107e341c::t_4b1bd0cf4c8c54 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/bulk200_response_all_of_result.py
+  s_69e611107e341c::t_0b3823ccce99d0 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/configuration_create.py
+  s_69e611107e341c::t_42edd2828f8989 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/configuration_group_create.py
+  s_69e611107e341c::t_84e89421fb2adc 26,36-37,49
+qase-api-client/src/qase/api_client_v1/models/configuration_list_response.py
+  s_69e611107e341c::t_d96fcdd663b994 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/configuration_list_response_all_of_result.py
+  s_69e611107e341c::t_da7bc95442fb67 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/custom_field.py
+  s_69e611107e341c::t_9e6d1aa3dc3abd 26,43-46,51-52,64
+qase-api-client/src/qase/api_client_v1/models/custom_field_create.py
+  s_69e611107e341c::t_b70ef2e5b88b86 27,47-48,60,89
+qase-api-client/src/qase/api_client_v1/models/custom_field_create_value_inner.py
+  s_69e611107e341c::t_8da2e87f6428bb 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/custom_field_list_response.py
+  s_69e611107e341c::t_3ae4ca3f7044cf 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/custom_field_response.py
+  s_69e611107e341c::t_f6a157160b4b7a 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/custom_field_update.py
+  s_69e611107e341c::t_bfd9a042369457 27,46-47,59,88
+qase-api-client/src/qase/api_client_v1/models/custom_field_value.py
+  s_69e611107e341c::t_fa11d990960d3b 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/custom_fields_response.py
+  s_69e611107e341c::t_7ad290e9114e98 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/custom_fields_response_all_of_result.py
+  s_69e611107e341c::t_0488c14faa5c5a 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/defect.py
+  s_69e611107e341c::t_505ab75b910bb5 29,43,50-53,57-58,70,99,105,111
+qase-api-client/src/qase/api_client_v1/models/defect_create.py
+  s_69e611107e341c::t_cc5475278a5402 25,41-42,54
+qase-api-client/src/qase/api_client_v1/models/defect_list_response.py
+  s_69e611107e341c::t_3fec4c10220217 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/defect_list_response_all_of_result.py
+  s_69e611107e341c::t_f37e9cb985dfbd 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/defect_query.py
+  s_69e611107e341c::t_a52963f3fcae30 29,49-50,54-55,67,96,102,108
+qase-api-client/src/qase/api_client_v1/models/defect_response.py
+  s_69e611107e341c::t_e3173db59f13e6 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/defect_status.py
+  s_69e611107e341c::t_5230b5fb86e4e3 25,42-43,55
+qase-api-client/src/qase/api_client_v1/models/defect_update.py
+  s_69e611107e341c::t_8846a337e587bb 25,41-42,54
+qase-api-client/src/qase/api_client_v1/models/environment.py
+  s_69e611107e341c::t_d6465e7e3d87e5 25,39-40,52
+qase-api-client/src/qase/api_client_v1/models/environment_create.py
+  s_69e611107e341c::t_090cc9e39acedf 26,39-40,52
+qase-api-client/src/qase/api_client_v1/models/environment_list_response.py
+  s_69e611107e341c::t_7a49405f7bfb7a 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/environment_list_response_all_of_result.py
+  s_69e611107e341c::t_b68f39d6dde41c 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/environment_response.py
+  s_69e611107e341c::t_ae767ddccd0e3b 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/environment_update.py
+  s_69e611107e341c::t_32f6f1131ce852 26,39-40,52
+qase-api-client/src/qase/api_client_v1/models/external_issue.py
+  s_69e611107e341c::t_4f71040a6ac439 26,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/external_issue_issues_inner.py
+  s_69e611107e341c::t_5cf4efcc74267f 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/hash_response.py
+  s_69e611107e341c::t_b5722f7d67035d 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/hash_response_all_of_result.py
+  s_69e611107e341c::t_f17391bfc83025 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/id_response.py
+  s_69e611107e341c::t_298bb0c65cb377 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/id_response_all_of_result.py
+  s_69e611107e341c::t_633afb0124f0a1 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/milestone.py
+  s_69e611107e341c::t_4c4117e1d918de 26,36-40,54-55,67
+qase-api-client/src/qase/api_client_v1/models/milestone_create.py
+  s_69e611107e341c::t_b69a3815fefb9b 26,49-50,62
+qase-api-client/src/qase/api_client_v1/models/milestone_list_response.py
+  s_69e611107e341c::t_2337be34972ea5 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/milestone_list_response_all_of_result.py
+  s_69e611107e341c::t_394e99b5991d2e 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/milestone_response.py
+  s_69e611107e341c::t_83f3c4fd5c3eb3 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/milestone_update.py
+  s_69e611107e341c::t_6c3a1aa4cb0441 25,47-48,60
+qase-api-client/src/qase/api_client_v1/models/parameter_group.py
+  s_69e611107e341c::t_084324d398a7f0 27,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/parameter_shared.py
+  s_69e611107e341c::t_9e1ccec23e944b 26,36-37,49
+qase-api-client/src/qase/api_client_v1/models/parameter_single.py
+  s_69e611107e341c::t_2167e633d42d07 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/plan.py
+  s_69e611107e341c::t_816cd89a2fd774 26,36-39,43-44,56
+qase-api-client/src/qase/api_client_v1/models/plan_create.py
+  s_69e611107e341c::t_4fe214c61d0d10 26,38-39,51
+qase-api-client/src/qase/api_client_v1/models/plan_detailed.py
+  s_69e611107e341c::t_802ffed1988439 27,37-40,46-47,59,88
+qase-api-client/src/qase/api_client_v1/models/plan_detailed_all_of_cases.py
+  s_69e611107e341c::t_e7b190790012a8 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/plan_list_response.py
+  s_69e611107e341c::t_75d45abb482313 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/plan_list_response_all_of_result.py
+  s_69e611107e341c::t_8a5b94f1d6b3ad 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/plan_query.py
+  s_69e611107e341c::t_db2b20798b345a 22,26,37-38,42-43,55
+qase-api-client/src/qase/api_client_v1/models/plan_response.py
+  s_69e611107e341c::t_83e9e3c29c1d0f 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/plan_update.py
+  s_69e611107e341c::t_c0d98c18bd4cf6 26,38-39,51
+qase-api-client/src/qase/api_client_v1/models/project.py
+  s_69e611107e341c::t_de593f9645dee1 26,38-39,51
+qase-api-client/src/qase/api_client_v1/models/project_access.py
+  s_69e611107e341c::t_ab99966ad9f434 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/project_code_response.py
+  s_69e611107e341c::t_ed80e565af5f31 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/project_code_response_all_of_result.py
+  s_69e611107e341c::t_ca34c15e4566c1 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/project_counts.py
+  s_69e611107e341c::t_fdb43e6c7f08b1 27,41-42,54
+qase-api-client/src/qase/api_client_v1/models/project_counts_defects.py
+  s_69e611107e341c::t_f0cdf5aed2ed4f 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/project_counts_runs.py
+  s_69e611107e341c::t_c66204d7b424ad 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/project_create.py
+  s_69e611107e341c::t_37529fac3570a6 26,40,43,58-59,71
+qase-api-client/src/qase/api_client_v1/models/project_list_response.py
+  s_69e611107e341c::t_d5bf5e6b92ab54 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/project_list_response_all_of_result.py
+  s_69e611107e341c::t_0cd9ebc40e25bd 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/project_response.py
+  s_69e611107e341c::t_84fcb244f96160 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/qql_defect.py
+  s_69e611107e341c::t_4d996d767925a4 29,49-50,54-55,67,96,102,108
+qase-api-client/src/qase/api_client_v1/models/qql_plan.py
+  s_69e611107e341c::t_0cce503803b7af 22,26,37-38,42-43,55
+qase-api-client/src/qase/api_client_v1/models/qql_test_case.py
+  s_69e611107e341c::t_4cf7f1e9469b35 31,62-63,78-79,91,120,126,132,141
+qase-api-client/src/qase/api_client_v1/models/requirement.py
+  s_69e611107e341c::t_1366d1f5e26053 22,26,40-41,65-66,78
+qase-api-client/src/qase/api_client_v1/models/requirement_query.py
+  s_69e611107e341c::t_205a6070ac9ccc 22,26,40-41,65-66,78
+qase-api-client/src/qase/api_client_v1/models/response.py
+  s_69e611107e341c::t_9d9f945d943178 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/result.py
+  s_69e611107e341c::t_7390464c1bf237 22,28,44,49-50,62,91,97
+qase-api-client/src/qase/api_client_v1/models/result_create.py
+  s_69e611107e341c::t_5835132a9e05e5 28,51-52,64,96
+qase-api-client/src/qase/api_client_v1/models/result_create_bulk.py
+  s_69e611107e341c::t_2b68ae445bee69 27,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/result_create_case.py
+  s_69e611107e341c::t_7c1837ee33a1c5 25,42-43,55
+qase-api-client/src/qase/api_client_v1/models/result_create_response.py
+  s_69e611107e341c::t_292d648f4bf84c 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/result_create_response_all_of_result.py
+  s_69e611107e341c::t_06dad15060c744 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/result_list_response.py
+  s_69e611107e341c::t_1b088009d12407 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/result_list_response_all_of_result.py
+  s_69e611107e341c::t_bf20bbc18c542c 21,26,32-34,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/result_query.py
+  s_69e611107e341c::t_28736d7d1edf42 22,28,44,49-50,62,91,97
+qase-api-client/src/qase/api_client_v1/models/result_response.py
+  s_69e611107e341c::t_19b288c5a05cbe 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/result_update.py
+  s_69e611107e341c::t_82de3b4996ee0a 27,53-54,66,95
+qase-api-client/src/qase/api_client_v1/models/review.py
+  s_69e611107e341c::t_7d953d4cfb8faa 28,41-42,66-67,79,108
+qase-api-client/src/qase/api_client_v1/models/review_bulk.py
+  s_69e611107e341c::t_652df6c8293c31 27,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/review_bulk_response.py
+  s_69e611107e341c::t_84ae4c350a2123 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/review_bulk_response_all_of_result.py
+  s_69e611107e341c::t_190b09490be5df 26,36-37,49,78
+qase-api-client/src/qase/api_client_v1/models/review_bulk_response_all_of_result_items.py
+  s_69e611107e341c::t_d86ae5ae5dc35a 25,37-38,50
+qase-api-client/src/qase/api_client_v1/models/review_case_data.py
+  s_69e611107e341c::t_d35fb40299240a 28,69-70,82,111,117
+qase-api-client/src/qase/api_client_v1/models/review_create.py
+  s_69e611107e341c::t_82ce0952e83f82 28,40-41,53
+qase-api-client/src/qase/api_client_v1/models/review_detailed.py
+  s_69e611107e341c::t_d92b2670a45b96 28,41-42,67-68,80,109
+qase-api-client/src/qase/api_client_v1/models/review_list_response.py
+  s_69e611107e341c::t_0eb30594674140 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/review_list_response_all_of_result.py
+  s_69e611107e341c::t_569543faf5e2a2 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/review_proposed_case.py
+  s_69e611107e341c::t_7f94d96263df3d 29,70-71,83,112,118,124
+qase-api-client/src/qase/api_client_v1/models/review_proposed_step.py
+  s_69e611107e341c::t_4cbae398c8fa53 25,41-42,54
+qase-api-client/src/qase/api_client_v1/models/review_response.py
+  s_69e611107e341c::t_46038fead43fc0 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/review_reviewers_inner.py
+  s_69e611107e341c::t_35f0ffac5f3676 26,47-48,60
+qase-api-client/src/qase/api_client_v1/models/review_step_data.py
+  s_69e611107e341c::t_a87ee3b1d0c36c 25,41-42,54
+qase-api-client/src/qase/api_client_v1/models/review_update.py
+  s_69e611107e341c::t_3f616930402dd1 28,39-40,52
+qase-api-client/src/qase/api_client_v1/models/run.py
+  s_69e611107e341c::t_1f62c8912608c8 32,44-45,61-62,74,112,118
+qase-api-client/src/qase/api_client_v1/models/run_complete_response.py
+  s_69e611107e341c::t_d4a54ca9849d95 23,26,28,30,33,37-38,50,54,82,91
+qase-api-client/src/qase/api_client_v1/models/run_complete_response_all_of_result.py
+  s_69e611107e341c::t_f9e6f6bcfdc336 16-19,21-25,27-32,34-38,40-42,44-73,75-81,83-97
+qase-api-client/src/qase/api_client_v1/models/run_create.py
+  s_69e611107e341c::t_b35565589b9668 27,53-54,66
+qase-api-client/src/qase/api_client_v1/models/run_create_cloud_run_config.py
+  s_69e611107e341c::t_364a47b73a480b 25,45-46,58
+qase-api-client/src/qase/api_client_v1/models/run_environment.py
+  s_69e611107e341c::t_d2684732cdbd52 25,38-39,51
+qase-api-client/src/qase/api_client_v1/models/run_external_issue.py
+  s_69e611107e341c::t_496e81111fb0ad 25,37-38,50
+qase-api-client/src/qase/api_client_v1/models/run_external_issues.py
+  s_69e611107e341c::t_517d4225a86d87 26,44-45,57,86
+qase-api-client/src/qase/api_client_v1/models/run_external_issues_links_inner.py
+  s_69e611107e341c::t_47c858e92909b0 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/run_list_response.py
+  s_69e611107e341c::t_f14e246218533c 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/run_list_response_all_of_result.py
+  s_69e611107e341c::t_9569b089211301 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/run_milestone.py
+  s_69e611107e341c::t_a0930acb16b0a9 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/run_public.py
+  s_69e611107e341c::t_e65d6b485b4d59 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/run_public_response.py
+  s_69e611107e341c::t_d46fa3208c247f 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/run_public_response_all_of_result.py
+  s_69e611107e341c::t_ff368471528625 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/run_query.py
+  s_69e611107e341c::t_1bdd9cb8ce5740 31,43-44,58-59,71,109,115
+qase-api-client/src/qase/api_client_v1/models/run_response.py
+  s_69e611107e341c::t_1fd60dd7af6922 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/run_stats.py
+  s_69e611107e341c::t_f3b56be079ef99 25,44-45,57
+qase-api-client/src/qase/api_client_v1/models/runupdate.py
+  s_69e611107e341c::t_6d4fd4ac6da630 26,43-44,56
+qase-api-client/src/qase/api_client_v1/models/search_response.py
+  s_69e611107e341c::t_79651c5cd0730f 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/search_response_all_of_result.py
+  s_69e611107e341c::t_db363096e6aa14 26,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/shared_parameter.py
+  s_69e611107e341c::t_07ced2217e0f31 28,50-51,63
+qase-api-client/src/qase/api_client_v1/models/shared_parameter_create.py
+  s_69e611107e341c::t_72f42707ac6474 27,48-49,61
+qase-api-client/src/qase/api_client_v1/models/shared_parameter_list_response.py
+  s_69e611107e341c::t_35f93c8479f1e3 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/shared_parameter_list_response_all_of_result.py
+  s_69e611107e341c::t_c0459f46e41d44 26,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/shared_parameter_response.py
+  s_69e611107e341c::t_222d6d0a2cd37e 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/shared_parameter_update.py
+  s_69e611107e341c::t_9b70534557a4e0 27,40-41,53
+qase-api-client/src/qase/api_client_v1/models/shared_step.py
+  s_69e611107e341c::t_f3b97dff44f4a2 27,41-44,48-49,61,90
+qase-api-client/src/qase/api_client_v1/models/shared_step_content.py
+  s_69e611107e341c::t_d87e3beb82d36f 26,41-42,54,83
+qase-api-client/src/qase/api_client_v1/models/shared_step_content_create.py
+  s_69e611107e341c::t_8b1163bd55cc66 25,40-41,53
+qase-api-client/src/qase/api_client_v1/models/shared_step_create.py
+  s_69e611107e341c::t_cd29b9a88294db 27,41-42,54,83
+qase-api-client/src/qase/api_client_v1/models/shared_step_list_response.py
+  s_69e611107e341c::t_0cf1436e0b9f59 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/shared_step_list_response_all_of_result.py
+  s_69e611107e341c::t_3c172c7c0d269c 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/shared_step_response.py
+  s_69e611107e341c::t_4b3d37fbb571f0 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/shared_step_update.py
+  s_69e611107e341c::t_16f0863f0e7fd6 27,41-42,54,83
+qase-api-client/src/qase/api_client_v1/models/suite.py
+  s_69e611107e341c::t_6f596c25d3f49f 26,39-42,46-47,59
+qase-api-client/src/qase/api_client_v1/models/suite_create.py
+  s_69e611107e341c::t_734642c91b37c1 25,38-39,51
+qase-api-client/src/qase/api_client_v1/models/suite_delete.py
+  s_69e611107e341c::t_3de3a6aa41f1f9 25,35-36,48
+qase-api-client/src/qase/api_client_v1/models/suite_list_response.py
+  s_69e611107e341c::t_0437e2764841f4 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/suite_list_response_all_of_result.py
+  s_69e611107e341c::t_59f0b34c58ec77 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/suite_response.py
+  s_69e611107e341c::t_0d38f4270c2a01 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/suite_update.py
+  s_69e611107e341c::t_ca7893143ff1b6 25,38-39,51
+qase-api-client/src/qase/api_client_v1/models/system_field.py
+  s_69e611107e341c::t_9fd2ac172d4740 26,42-43,55,84
+qase-api-client/src/qase/api_client_v1/models/system_field_list_response.py
+  s_69e611107e341c::t_b34be4b7f30e21 26,37-38,50,79
+qase-api-client/src/qase/api_client_v1/models/system_field_option.py
+  s_69e611107e341c::t_ccfa547657b403 25,41-42,54
+qase-api-client/src/qase/api_client_v1/models/tag_value.py
+  s_69e611107e341c::t_89c28b940e866e 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/test_case.py
+  s_69e611107e341c::t_02c569e2cf6e68 33,66-70,85-86,98,127,133,139,148,154,160
+qase-api-client/src/qase/api_client_v1/models/test_case_create.py
+  s_69e611107e341c::t_8f545ef9e4e08a 28,72-73,85,114,120
+qase-api-client/src/qase/api_client_v1/models/test_case_external_issues.py
+  s_69e611107e341c::t_2da459477bc479 26,44-45,57,86
+qase-api-client/src/qase/api_client_v1/models/test_case_external_issues_links_inner.py
+  s_69e611107e341c::t_befa7772a78c74 25,36-37,49
+qase-api-client/src/qase/api_client_v1/models/test_case_list_response.py
+  s_69e611107e341c::t_eecedaadfe43d0 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/test_case_list_response_all_of_result.py
+  s_69e611107e341c::t_21f79d00bf04d1 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/test_case_parameter_base.py
+  s_69e611107e341c::t_fe71ff65ebe0dd 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/test_case_parameter_group.py
+  s_69e611107e341c::t_b62d0df21eb13b 28,47-48,60,89
+qase-api-client/src/qase/api_client_v1/models/test_case_parameter_single.py
+  s_69e611107e341c::t_42a43badcb9d07 27,46-47,59
+qase-api-client/src/qase/api_client_v1/models/test_case_query.py
+  s_69e611107e341c::t_5b3e06a97e08c7 31,62-63,78-79,91,120,126,132,141
+qase-api-client/src/qase/api_client_v1/models/test_case_response.py
+  s_69e611107e341c::t_705986812c6efd 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/test_case_update.py
+  s_69e611107e341c::t_21eb1481d709e6 28,70-71,83,112,118
+qase-api-client/src/qase/api_client_v1/models/test_casebulk.py
+  s_69e611107e341c::t_69d10cd12d4d9f 26,36-37,49,78
+qase-api-client/src/qase/api_client_v1/models/test_casebulk_cases_inner.py
+  s_69e611107e341c::t_a7a13b196fa383 28,73-74,86,115,121
+qase-api-client/src/qase/api_client_v1/models/test_step.py
+  s_69e611107e341c::t_a85e1b5100d277 26,44-45,57,86
+qase-api-client/src/qase/api_client_v1/models/test_step_create.py
+  s_69e611107e341c::t_5da499b235a345 25,42-43,55
+qase-api-client/src/qase/api_client_v1/models/test_step_result.py
+  s_69e611107e341c::t_62816d99789cdc 26,43-44,56,85,91
+qase-api-client/src/qase/api_client_v1/models/test_step_result_create.py
+  s_69e611107e341c::t_0c90e52b92f14c 25,49-50,62
+qase-api-client/src/qase/api_client_v1/models/user.py
+  s_69e611107e341c::t_b745787101a1a6 25,39-40,52
+qase-api-client/src/qase/api_client_v1/models/user_list_response.py
+  s_69e611107e341c::t_11fe11a9094f09 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/user_list_response_all_of_result.py
+  s_69e611107e341c::t_1b295098c94915 26,39-40,52,81
+qase-api-client/src/qase/api_client_v1/models/user_response.py
+  s_69e611107e341c::t_e1f5ebf4ad69f4 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/uuid_response.py
+  s_69e611107e341c::t_e0dc7836369fb6 26,37-38,50
+qase-api-client/src/qase/api_client_v1/models/uuid_response_all_of_result.py
+  s_69e611107e341c::t_e3c5ed5981caaa 26,36-37,49
+qase-api-client/src/qase/api_client_v1/rest.py
+  s_69e611107e341c::t_8ab250935d2b94 16,21,40-92,163-165,174-175,220,240,242-256,268,278,306
+qase-api-v2-client/pyproject.toml
+  s_69e611107e341c::t_88cbb0bd61f789 7
+qase-api-v2-client/src/qase/api_client_v2/api/custom_fields_api.py
+  s_69e611107e341c::t_599655f7abc3d0 271,288,583,614
+qase-api-v2-client/src/qase/api_client_v2/api/results_api.py
+  s_69e611107e341c::t_5390273e262597 297,318,327,337,619,640,649,659
+qase-api-v2-client/src/qase/api_client_v2/api_client.py
+  s_6a88646be7ff57::t_a9c3e9d11fce85 27,72,107-110,114,117-118,129-144,212,214,333-338,343,409-420,422,424,471-476,507-508,525-526,530-533,544-546,551-557,576-577,580-583,594-596,599-600,736-746,749
+qase-api-v2-client/src/qase/api_client_v2/configuration.py
+  s_69e611107e341c::t_59c260e790c45c 19,22-23,163-164,172-183,223,227-239,309,327,330,335,337-355,358-363,370,372,376,380,389-392,397,399,536-537,657-676
+qase-api-v2-client/src/qase/api_client_v2/models/base_response.py
+  s_69e611107e341c::t_a8810d26fc7dc5 25,35-36,48
+qase-api-v2-client/src/qase/api_client_v2/models/create_results_request_v2.py
+  s_69e611107e341c::t_732fb63ce99567 26,36-37,49,78
+qase-api-v2-client/src/qase/api_client_v2/models/custom_field.py
+  s_69e611107e341c::t_a240fde340e18f 22,27,44-45,50-51,63,92
+qase-api-v2-client/src/qase/api_client_v2/models/custom_field_list_response.py
+  s_69e611107e341c::t_668fe4df22cdb1 26,37-38,50
+qase-api-v2-client/src/qase/api_client_v2/models/custom_field_list_response_all_of_result.py
+  s_69e611107e341c::t_272c051be30f66 26,39-40,52,81
+qase-api-v2-client/src/qase/api_client_v2/models/custom_field_option.py
+  s_69e611107e341c::t_70a0b72a6409bf 25,44-45,57
+qase-api-v2-client/src/qase/api_client_v2/models/custom_field_response.py
+  s_69e611107e341c::t_b5d69c76568a19 26,37-38,50
+qase-api-v2-client/src/qase/api_client_v2/models/relation_suite.py
+  s_69e611107e341c::t_f69920180b57bb 26,36-37,49,78
+qase-api-v2-client/src/qase/api_client_v2/models/relation_suite_item.py
+  s_69e611107e341c::t_e277ab4032e8be 25,36-37,49
+qase-api-v2-client/src/qase/api_client_v2/models/result_create.py
+  s_69e611107e341c::t_f21968cef2cda6 30,54-55,67,102
+qase-api-v2-client/src/qase/api_client_v2/models/result_create_bulk_response.py
+  s_69e611107e341c::t_f4be2878e24546 25,35-36,48
+qase-api-v2-client/src/qase/api_client_v2/models/result_create_fields.py
+  s_69e611107e341c::t_3f190dbbbd48e9 25,48-49,61
+qase-api-v2-client/src/qase/api_client_v2/models/result_create_response.py
+  s_69e611107e341c::t_83ac378ce015f3 26,37-38,50
+qase-api-v2-client/src/qase/api_client_v2/models/result_create_response_all_of_result.py
+  s_69e611107e341c::t_3a2f3899575f27 25,36-37,49
+qase-api-v2-client/src/qase/api_client_v2/models/result_execution.py
+  s_69e611107e341c::t_4268ce5dfb7add 25,41-42,54
+qase-api-v2-client/src/qase/api_client_v2/models/result_relations.py
+  s_69e611107e341c::t_49cb7ca79a648d 26,36-37,49
+qase-api-v2-client/src/qase/api_client_v2/models/result_step.py
+  s_69e611107e341c::t_5b48376231cfdc 27,39-40,52
+qase-api-v2-client/src/qase/api_client_v2/models/result_step_data.py
+  s_69e611107e341c::t_77768c47baf325 25,38-39,51
+qase-api-v2-client/src/qase/api_client_v2/models/result_step_execution.py
+  s_69e611107e341c::t_aca22d4c8b5461 26,41-42,54
+qase-api-v2-client/src/qase/api_client_v2/rest.py
+  s_69e611107e341c::t_fc6fdf315d8cc4 16,21,40-92,163-165,174-175,220,240,242-256,268,278,306
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e71d090c4e2779b48ea39d0a38ce403a155106b",
+  "prompts": {},
+  "sessions": {
+    "s_69e611107e341c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "684901a6-9097-4079-8bdc-034987089df7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    },
+    "s_6a88646be7ff57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3c333068-c4b5-4b1a-ba5d-e15f43193abe",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
