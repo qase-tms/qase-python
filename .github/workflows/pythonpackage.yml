@@ -197,11 +197,11 @@ jobs:
     if: startsWith(github.event.ref, 'refs/tags')
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python 3.9
+      - name: Set up Python 3.12
         if: contains(github.event.ref, matrix.prefix)
         uses: actions/setup-python@v5
         with:
-          python-version: 3.9
+          python-version: '3.12'
       - name: Compute supply-chain cutoff
         if: contains(github.event.ref, matrix.prefix)
         run: |
