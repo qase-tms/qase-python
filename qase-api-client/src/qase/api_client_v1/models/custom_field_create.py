@@ -24,6 +24,7 @@ from typing_extensions import Annotated
 from qase.api_client_v1.models.custom_field_create_value_inner import CustomFieldCreateValueInner
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CustomFieldCreate(BaseModel):
     """
@@ -43,7 +44,8 @@ class CustomFieldCreate(BaseModel):
     __properties: ClassVar[List[str]] = ["title", "value", "entity", "type", "placeholder", "default_value", "is_filterable", "is_visible", "is_required", "is_enabled_for_all_projects", "projects_codes"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class CustomFieldCreate(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -85,8 +86,7 @@ class CustomFieldCreate(BaseModel):
         _items = []
         if self.value:
             for _item_value in self.value:
-                if _item_value:
-                    _items.append(_item_value.to_dict())
+                _items.append(_item_value.to_dict() if _item_value is not None else None)
             _dict['value'] = _items
         # set to None if value (nullable) is None
         # and model_fields_set contains the field

@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ProjectCreate(BaseModel):
     """
@@ -36,10 +37,10 @@ class ProjectCreate(BaseModel):
     settings: Optional[Dict[str, Any]] = Field(default=None, description="Additional project settings.")
     __properties: ClassVar[List[str]] = ["title", "code", "description", "access", "group", "settings"]
 
-    @field_validator('code')
+    @field_validator('code', mode="before")
     def code_validate_regular_expression(cls, value):
         """Validates the regular expression"""
-        if not re.match(r"^[a-zA-Z]{2,10}$", value):
+        if isinstance(value, str) and not re.match(r"^[a-zA-Z]{2,10}$", value):
             raise ValueError(r"must validate the regular expression /^[a-zA-Z]{2,10}$/")
         return value
 
@@ -54,7 +55,8 @@ class ProjectCreate(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -66,8 +68,7 @@ class ProjectCreate(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

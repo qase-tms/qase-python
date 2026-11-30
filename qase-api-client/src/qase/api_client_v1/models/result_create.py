@@ -25,6 +25,7 @@ from qase.api_client_v1.models.result_create_case import ResultCreateCase
 from qase.api_client_v1.models.test_step_result_create import TestStepResultCreate
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ResultCreate(BaseModel):
     """
@@ -47,7 +48,8 @@ class ResultCreate(BaseModel):
     __properties: ClassVar[List[str]] = ["case_id", "case", "status", "start_time", "time", "time_ms", "defect", "attachments", "stacktrace", "comment", "param", "param_groups", "steps", "author_id"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class ResultCreate(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -92,8 +93,7 @@ class ResultCreate(BaseModel):
         _items = []
         if self.steps:
             for _item_steps in self.steps:
-                if _item_steps:
-                    _items.append(_item_steps.to_dict())
+                _items.append(_item_steps.to_dict() if _item_steps is not None else None)
             _dict['steps'] = _items
         # set to None if start_time (nullable) is None
         # and model_fields_set contains the field

@@ -24,6 +24,7 @@ from typing_extensions import Annotated
 from qase.api_client_v1.models.shared_step_content_create import SharedStepContentCreate
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SharedStepUpdate(BaseModel):
     """
@@ -37,7 +38,8 @@ class SharedStepUpdate(BaseModel):
     __properties: ClassVar[List[str]] = ["title", "action", "expected_result", "data", "steps"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class SharedStepUpdate(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -79,8 +80,7 @@ class SharedStepUpdate(BaseModel):
         _items = []
         if self.steps:
             for _item_steps in self.steps:
-                if _item_steps:
-                    _items.append(_item_steps.to_dict())
+                _items.append(_item_steps.to_dict() if _item_steps is not None else None)
             _dict['steps'] = _items
         return _dict
 

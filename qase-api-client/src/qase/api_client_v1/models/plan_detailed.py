@@ -24,6 +24,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from qase.api_client_v1.models.plan_detailed_all_of_cases import PlanDetailedAllOfCases
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PlanDetailed(BaseModel):
     """
@@ -33,16 +34,17 @@ class PlanDetailed(BaseModel):
     title: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     cases_count: Optional[StrictInt] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.")
-    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.")
+    created_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    updated_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.", json_schema_extra={"examples": ["2021-12-30 19:23:59"]})
+    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.", json_schema_extra={"examples": ["2021-12-30 19:23:59"]})
     average_time: Optional[Union[StrictFloat, StrictInt]] = None
     cases: Optional[List[PlanDetailedAllOfCases]] = None
     __properties: ClassVar[List[str]] = ["id", "title", "description", "cases_count", "created_at", "updated_at", "created", "updated", "average_time", "cases"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class PlanDetailed(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,8 +85,7 @@ class PlanDetailed(BaseModel):
         _items = []
         if self.cases:
             for _item_cases in self.cases:
-                if _item_cases:
-                    _items.append(_item_cases.to_dict())
+                _items.append(_item_cases.to_dict() if _item_cases is not None else None)
             _dict['cases'] = _items
         # set to None if description (nullable) is None
         # and model_fields_set contains the field

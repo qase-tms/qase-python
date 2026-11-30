@@ -315,7 +315,7 @@ with qase.api_client_v1.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = qase.api_client_v1.AttachmentsApi(api_client)
     code = 'code_example' # str | Code of project, where to search entities.
-    file = None # List[bytearray] |  (optional)
+    file = None # List[bytes] |  (optional)
 
     try:
         # Upload attachment
@@ -334,7 +334,7 @@ with qase.api_client_v1.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **str**| Code of project, where to search entities. | 
- **file** | **List[bytearray]**|  | [optional] 
+ **file** | **List[bytes]**|  | [optional] 
 
 ### Return type
 

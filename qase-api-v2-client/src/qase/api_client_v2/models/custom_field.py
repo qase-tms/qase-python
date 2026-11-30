@@ -19,11 +19,12 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from qase.api_client_v2.models.custom_field_option import CustomFieldOption
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CustomField(BaseModel):
     """
@@ -40,13 +41,14 @@ class CustomField(BaseModel):
     is_visible: Optional[StrictBool] = None
     is_filterable: Optional[StrictBool] = None
     is_enabled_for_all_projects: Optional[StrictBool] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    updated_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
     projects_codes: Optional[List[StrictStr]] = None
     __properties: ClassVar[List[str]] = ["id", "title", "entity", "type", "placeholder", "default_value", "value", "is_required", "is_visible", "is_filterable", "is_enabled_for_all_projects", "created_at", "updated_at", "projects_codes"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class CustomField(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -88,8 +89,7 @@ class CustomField(BaseModel):
         _items = []
         if self.value:
             for _item_value in self.value:
-                if _item_value:
-                    _items.append(_item_value.to_dict())
+                _items.append(_item_value.to_dict() if _item_value is not None else None)
             _dict['value'] = _items
         # set to None if placeholder (nullable) is None
         # and model_fields_set contains the field

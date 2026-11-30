@@ -18,22 +18,32 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool
+from pydantic import BaseModel, ConfigDict, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from qase.api_client_v1.models.uuid_response_all_of_result import UuidResponseAllOfResult
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
-class UuidResponse1(BaseModel):
+class RunCompleteResponseAllOfResult(BaseModel):
     """
-    UuidResponse1
+    RunCompleteResponseAllOfResult
     """ # noqa: E501
-    status: Optional[StrictBool] = None
-    result: Optional[UuidResponseAllOfResult] = None
-    __properties: ClassVar[List[str]] = ["status", "result"]
+    completion: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["completion"]
+
+    @field_validator('completion')
+    def completion_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['pending_complete', 'passed', 'failed', 'aborted']):
+            raise ValueError("must be one of enum values ('pending_complete', 'passed', 'failed', 'aborted')")
+        return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,12 +55,11 @@ class UuidResponse1(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of UuidResponse1 from a JSON string"""
+        """Create an instance of RunCompleteResponseAllOfResult from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -71,14 +80,11 @@ class UuidResponse1(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of result
-        if self.result:
-            _dict['result'] = self.result.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of UuidResponse1 from a dict"""
+        """Create an instance of RunCompleteResponseAllOfResult from a dict"""
         if obj is None:
             return None
 
@@ -86,8 +92,7 @@ class UuidResponse1(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "status": obj.get("status"),
-            "result": UuidResponseAllOfResult.from_dict(obj["result"]) if obj.get("result") is not None else None
+            "completion": obj.get("completion")
         })
         return _obj
 

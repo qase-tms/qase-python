@@ -15,11 +15,16 @@ Method | HTTP request | Description
 
 
 # **complete_run**
-> BaseResponse complete_run(code, id)
+> RunCompleteResponse complete_run(code, id)
 
 Complete a specific run
 
 This method allows to complete a specific run.
+
+`result.completion` is `pending_complete` while bulk results for the run
+are still in the queue: the run completes after the last of them.
+Otherwise it is the status of the finished run (`passed`, `failed`,
+`aborted`), the same value as `status_text` of the run.
 
 
 ### Example
@@ -28,7 +33,7 @@ This method allows to complete a specific run.
 
 ```python
 import qase.api_client_v1
-from qase.api_client_v1.models.base_response import BaseResponse
+from qase.api_client_v1.models.run_complete_response import RunCompleteResponse
 from qase.api_client_v1.rest import ApiException
 from pprint import pprint
 
@@ -77,7 +82,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BaseResponse**](BaseResponse.md)
+[**RunCompleteResponse**](RunCompleteResponse.md)
 
 ### Authorization
 
