@@ -26,6 +26,7 @@ from qase.api_client_v1.models.custom_field_value import CustomFieldValue
 from qase.api_client_v1.models.tag_value import TagValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Defect(BaseModel):
     """
@@ -39,21 +40,22 @@ class Defect(BaseModel):
     milestone_id: Optional[StrictInt] = None
     custom_fields: Optional[List[CustomFieldValue]] = None
     attachments: Optional[List[Attachment]] = None
-    resolved_at: Optional[datetime] = None
+    resolved_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
     member_id: Optional[StrictInt] = Field(default=None, description="Deprecated, use `author_id` instead.")
     author_id: Optional[StrictInt] = None
     external_data: Optional[StrictStr] = None
     runs: Optional[List[StrictInt]] = None
     results: Optional[List[StrictStr]] = None
     tags: Optional[List[TagValue]] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.")
-    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.")
+    created_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    updated_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.", json_schema_extra={"examples": ["2021-12-30 19:23:59"]})
+    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.", json_schema_extra={"examples": ["2021-12-30 19:23:59"]})
     __properties: ClassVar[List[str]] = ["id", "title", "actual_result", "severity", "status", "milestone_id", "custom_fields", "attachments", "resolved_at", "member_id", "author_id", "external_data", "runs", "results", "tags", "created_at", "updated_at", "created", "updated"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +67,7 @@ class Defect(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -95,22 +96,19 @@ class Defect(BaseModel):
         _items = []
         if self.custom_fields:
             for _item_custom_fields in self.custom_fields:
-                if _item_custom_fields:
-                    _items.append(_item_custom_fields.to_dict())
+                _items.append(_item_custom_fields.to_dict() if _item_custom_fields is not None else None)
             _dict['custom_fields'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in attachments (list)
         _items = []
         if self.attachments:
             for _item_attachments in self.attachments:
-                if _item_attachments:
-                    _items.append(_item_attachments.to_dict())
+                _items.append(_item_attachments.to_dict() if _item_attachments is not None else None)
             _dict['attachments'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
         if self.tags:
             for _item_tags in self.tags:
-                if _item_tags:
-                    _items.append(_item_tags.to_dict())
+                _items.append(_item_tags.to_dict() if _item_tags is not None else None)
             _dict['tags'] = _items
         # set to None if milestone_id (nullable) is None
         # and model_fields_set contains the field

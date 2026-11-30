@@ -25,6 +25,7 @@ from uuid import UUID
 from qase.api_client_v1.models.review_reviewers_inner import ReviewReviewersInner
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReviewDetailed(BaseModel):
     """
@@ -37,8 +38,8 @@ class ReviewDetailed(BaseModel):
     case_id: Optional[StrictInt] = Field(default=None, description="ID of the reviewed test case. Null for new-case draft reviews.")
     author_uuid: Optional[UUID] = Field(default=None, description="Author UUID of the review creator (see `GET /author`).")
     reviewers: Optional[List[ReviewReviewersInner]] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    updated_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
     proposed_case: Optional[Dict[str, Any]] = Field(default=None, description="The proposed test case state. Merging the review applies it to the test case.")
     __properties: ClassVar[List[str]] = ["id", "title", "type", "status", "case_id", "author_uuid", "reviewers", "created_at", "updated_at", "proposed_case"]
 
@@ -63,7 +64,8 @@ class ReviewDetailed(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -75,8 +77,7 @@ class ReviewDetailed(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -105,8 +106,7 @@ class ReviewDetailed(BaseModel):
         _items = []
         if self.reviewers:
             for _item_reviewers in self.reviewers:
-                if _item_reviewers:
-                    _items.append(_item_reviewers.to_dict())
+                _items.append(_item_reviewers.to_dict() if _item_reviewers is not None else None)
             _dict['reviewers'] = _items
         # set to None if case_id (nullable) is None
         # and model_fields_set contains the field

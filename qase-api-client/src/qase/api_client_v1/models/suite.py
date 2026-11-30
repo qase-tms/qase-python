@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Suite(BaseModel):
     """
@@ -35,14 +36,15 @@ class Suite(BaseModel):
     position: Optional[StrictInt] = None
     cases_count: Optional[StrictInt] = None
     parent_id: Optional[StrictInt] = None
-    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.")
-    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.")
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.", json_schema_extra={"examples": ["2021-12-30 19:23:59"]})
+    updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.", json_schema_extra={"examples": ["2021-12-30 19:23:59"]})
+    created_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
+    updated_at: Optional[datetime] = Field(default=None, json_schema_extra={"examples": ["2021-12-30T19:23:59Z"]})
     __properties: ClassVar[List[str]] = ["id", "title", "description", "preconditions", "position", "cases_count", "parent_id", "created", "updated", "created_at", "updated_at"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class Suite(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

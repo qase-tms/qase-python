@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**total** | **int** |  | [optional] 
-**filtered** | **int** |  | [optional] 
-**count** | **int** |  | [optional] 
+**total** | **int** | A number of results in the project, counted up to the pagination bound. | [optional] 
+**filtered** | **int** | A number of results that match the filters, counted up to the pagination bound. | [optional] 
+**count** | **int** | A number of results in the current page. | [optional] 
 **entities** | [**List[Result]**](Result.md) |  | [optional] 
 
 ## Example

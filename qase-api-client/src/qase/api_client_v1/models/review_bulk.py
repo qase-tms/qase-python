@@ -24,6 +24,7 @@ from typing_extensions import Annotated
 from qase.api_client_v1.models.review_create import ReviewCreate
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ReviewBulk(BaseModel):
     """
@@ -33,7 +34,8 @@ class ReviewBulk(BaseModel):
     __properties: ClassVar[List[str]] = ["reviews"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -45,8 +47,7 @@ class ReviewBulk(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -75,8 +76,7 @@ class ReviewBulk(BaseModel):
         _items = []
         if self.reviews:
             for _item_reviews in self.reviews:
-                if _item_reviews:
-                    _items.append(_item_reviews.to_dict())
+                _items.append(_item_reviews.to_dict() if _item_reviews is not None else None)
             _dict['reviews'] = _items
         return _dict
 
