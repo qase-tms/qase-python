@@ -1,0 +1,25 @@
+qase-python-commons/changelog.md
+  s_ebf8e640d620c0::t_aec672c69135be 1-15
+qase-robotframework/pyproject.toml
+  s_ebf8e640d620c0::t_aec672c69135be 7,27
+qase-python-commons/pyproject.toml
+  s_ebf8e640d620c0::t_aec672c69135be 7
+qase-robotframework/changelog.md
+  s_ebf8e640d620c0::t_aec672c69135be 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bddc3aa8dca619081e8295aac9a75c54952ca275",
+  "prompts": {},
+  "sessions": {
+    "s_ebf8e640d620c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebe82a2b-9a64-403e-9074-01193f052254",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
