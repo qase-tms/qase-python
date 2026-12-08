@@ -23,11 +23,12 @@ class LoggingConfig(BaseModel):
         self.console = None
         self.file = None
 
-    def set_console(self, console: bool):
-        self.console = console
+    # CLI options and behave -D values arrive as strings: "false" is truthy.
+    def set_console(self, console):
+        self.console = QaseUtils.parse_bool(console)
 
-    def set_file(self, file: bool):
-        self.file = file
+    def set_file(self, file):
+        self.file = QaseUtils.parse_bool(file)
 
 
 class ExecutionPlan(BaseModel):
@@ -89,13 +90,19 @@ class QaseConfig(BaseModel):
         self.status_mapping = {}
         self.logging = LoggingConfig()
 
-    def set_mode(self, mode: str):
+    def set_mode(self, mode: str) -> bool:
+        """Set the mode; returns False and keeps the current one for an unknown value."""
         if any(mode == e.value for e in Mode.__members__.values()):
             self.mode = Mode[mode]
+            return True
+        return False
 
-    def set_fallback(self, fallback: str):
+    def set_fallback(self, fallback: str) -> bool:
+        """Set the fallback; returns False and keeps the current one for an unknown value."""
         if any(fallback == e.value for e in Mode.__members__.values()):
             self.fallback = Mode[fallback]
+            return True
+        return False
 
     def set_environment(self, environment: str):
         self.environment = environment
@@ -104,7 +111,8 @@ class QaseConfig(BaseModel):
         self.profilers = []
         for item in profilers:
             if isinstance(item, str):
-                self.profilers.append(item)
+                if item.strip():
+                    self.profilers.append(item.strip())
             elif isinstance(item, dict):
                 name = item.get("name")
                 if name:

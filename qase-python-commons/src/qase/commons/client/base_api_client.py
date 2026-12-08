@@ -59,7 +59,7 @@ class BaseApiClient(abc.ABC):
 
     @abc.abstractmethod
     def create_test_run(self, project_code: str, title: str, description: str, plan_id=None,
-                        environment_id=None) -> str:
+                        environment_id=None, tags=None, external_link=None) -> str:
         """
         Create a test run in Qase TestOps
 

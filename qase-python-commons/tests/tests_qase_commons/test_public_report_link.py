@@ -88,6 +88,7 @@ class TestPublicReportLinkApiV1Client:
         mock_config = Mock()
         mock_config.testops.api.token = "test_token"
         mock_config.testops.api.host = "qase.io"
+        mock_config.testops.api.retries = 1
         mock_logger = Mock()
         
         client = ApiV1Client(mock_config, mock_logger)
@@ -114,6 +115,7 @@ class TestPublicReportLinkApiV1Client:
         mock_config = Mock()
         mock_config.testops.api.token = "test_token"
         mock_config.testops.api.host = "qase.io"
+        mock_config.testops.api.retries = 1
         mock_logger = Mock()
         
         client = ApiV1Client(mock_config, mock_logger)
@@ -137,6 +139,7 @@ class TestPublicReportLinkApiV1Client:
         mock_config = Mock()
         mock_config.testops.api.token = "test_token"
         mock_config.testops.api.host = "qase.io"
+        mock_config.testops.api.retries = 1
         mock_logger = Mock()
         
         client = ApiV1Client(mock_config, mock_logger)
@@ -158,6 +161,7 @@ class TestPublicReportLinkApiV2Client:
         mock_config = Mock()
         mock_config.testops.api.token = "test_token"
         mock_config.testops.api.host = "qase.io"
+        mock_config.testops.api.retries = 1
         mock_logger = Mock()
         
         # Create client
@@ -185,6 +189,7 @@ class TestPublicReportLinkReporter:
         mock_config.testops.run.complete = True
         mock_config.testops.project = "TEST"
         mock_config.testops.api.host = "qase.io"
+        mock_config.testops.api.retries = 1
         mock_config.testops.api.token = "test_token"
         mock_config.testops.run.id = 123
         mock_config.testops.plan.id = None
@@ -230,6 +235,7 @@ class TestPublicReportLinkReporter:
         mock_config.testops.run.complete = True
         mock_config.testops.project = "TEST"
         mock_config.testops.api.host = "qase.io"
+        mock_config.testops.api.retries = 1
         mock_config.testops.api.token = "test_token"
         mock_config.testops.run.id = 123
         mock_config.testops.plan.id = None
@@ -275,6 +281,7 @@ class TestPublicReportLinkReporter:
         mock_config.testops.run.complete = True
         mock_config.testops.project = "TEST"
         mock_config.testops.api.host = "qase.io"
+        mock_config.testops.api.retries = 1
         mock_config.testops.api.token = "test_token"
         mock_config.testops.run.id = 123
         mock_config.testops.plan.id = None

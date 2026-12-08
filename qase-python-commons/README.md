@@ -401,6 +401,12 @@ When a 429 carries a `Retry-After` header, that value replaces the computed
 backoff. Qase sends roughly 60 seconds, so a run that hits the rate limit takes
 longer to finish rather than losing the batch.
 
+The same timeout and retry settings apply to the other API calls: loading the
+project, environment and test plan, checking and completing the run, the
+external link and the public report link. Creating a run is retried only on 429
+and 503: after a timeout or another 5xx the run may already exist, and a second
+attempt would create a duplicate.
+
 The same timeout and retry settings apply to attachment uploads, which go
 through the API v1 client in batches of up to 20 files. **If an attachment batch
 cannot be uploaded after all attempts**, the reporter logs an error, drops those

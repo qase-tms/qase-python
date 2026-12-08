@@ -330,9 +330,14 @@ class QaseCoreReporter:
                 from .. import TestOpsPlanLoader
 
                 # Load test plan data from Qase TestOps
+                api = self.config.testops.api
                 loader = TestOpsPlanLoader(
-                    api_token=self.config.testops.api.token,
-                    host=self.config.testops.api.host
+                    api_token=api.token,
+                    host=api.host,
+                    timeout=api.timeout,
+                    logger=self.logger,
+                    retries=api.retries,
+                    retry_backoff=api.retry_backoff,
                 )
                 self._execution_plan = loader.load(self.config.testops.project,
                                                    int(self.config.testops.plan.id))
@@ -361,6 +366,10 @@ class QaseCoreReporter:
     def _fallback_setup(self) -> Union[QaseReport, None]:
         if self.config.fallback == Mode.report:
             return QaseReport(config=self.config, logger=self.logger)
+        if self.config.fallback in (Mode.testops, Mode.testops_multi):
+            self.logger.log_warning(
+                f"Fallback '{self.config.fallback.value}' is not supported and is "
+                "ignored: only 'report' can be used as a fallback")
         return None
 
     def _apply_status_mapping(self, result: Result) -> None:

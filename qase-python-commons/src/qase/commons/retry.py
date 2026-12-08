@@ -11,7 +11,9 @@ and the idempotency key is what stops the retry creating duplicates.
 """
 
 import time
-from typing import Callable, Optional
+from typing import Callable, Optional, TypeVar
+
+T = TypeVar("T")
 
 RETRYABLE_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
 
@@ -61,33 +63,46 @@ def retry_after_seconds(exc: BaseException) -> Optional[float]:
         return None
 
 
+def is_rejected_before_processing(exc: BaseException) -> bool:
+    """True only for failures where the server certainly did not act.
+
+    For calls without an idempotency key, such as creating a run: a timeout or
+    a 500 may follow a request that was applied, and retrying it duplicates.
+    """
+    status = getattr(exc, "status", None)
+    try:
+        return status is not None and int(status) in (429, 503)
+    except (TypeError, ValueError):
+        return False
+
+
 def send_with_retry(
-    send: Callable[[], None],
+    send: Callable[[], T],
     attempts: int,
     backoff: int,
     sleep: Callable[[float], None] = time.sleep,
     logger=None,
-) -> None:
-    """Call send(), retrying retryable failures. Re-raises the last exception.
+    retry_if: Callable[[BaseException], bool] = is_retryable,
+) -> T:
+    """Call send() and return its result, retrying retryable failures.
 
-    `attempts` is the total number of tries, not the number of retries on top
-    of the first: a configured `retries: 3` means three attempts in all, and
-    `retries: 0` still sends once but never retries.
+    Re-raises the last exception. `attempts` is the total number of tries, not
+    the number of retries on top of the first: a configured `retries: 3` means
+    three attempts in all, and `retries: 0` still sends once but never retries.
     """
     attempts = max(1, attempts)
     for attempt in range(1, attempts + 1):
         try:
-            send()
-            return
+            return send()
         except Exception as exc:
-            if attempt == attempts or not is_retryable(exc):
+            if attempt == attempts or not retry_if(exc):
                 raise
             delay = retry_after_seconds(exc)
             if delay is None:
                 delay = backoff ** attempt
             if logger:
                 logger.log(
-                    f"Upload attempt {attempt}/{attempts} failed ({exc}); "
+                    f"Request attempt {attempt}/{attempts} failed ({exc}); "
                     f"retrying in {delay}s",
                     "warning",
                 )

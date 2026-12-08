@@ -20,7 +20,7 @@ from ..models.config.framework import Video, Trace
 from ..models import Attachment, Result
 from ..models.config.qaseconfig import QaseConfig
 from ..models.step import StepType, Step
-from ..util.api_host import get_web_app_url
+from ..util.api_host import get_api_url, get_web_app_url
 from ..util.host_data import HostData
 
 
@@ -44,10 +44,7 @@ class ApiV2Client(ApiV1Client):
             configuration.retries = 0
             host = self.config.testops.api.host
             self.web = get_web_app_url(host)
-            if host == 'qase.io':
-                configuration.host = f'https://api.{host}/v2'
-            else:
-                configuration.host = f'https://api-{host}/v2'
+            configuration.host = get_api_url(host, 'v2')
 
             self.client_v2 = ApiClient(configuration)
             
