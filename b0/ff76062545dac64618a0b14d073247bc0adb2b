@@ -1,0 +1,52 @@
+qase-pytest/tests/tests_qase_pytest/test_bdd_plugin.py
+  s_ebf8e640d620c0::t_b54b030bdbd37a 302-307
+qase-pytest/src/qase/pytest/plugin.py
+  s_ebf8e640d620c0::t_8d1af6f94e99df 69-71
+qase-pytest/tests/tests_qase_pytest/integration/test_bdd_scenarios.py
+  s_ebf8e640d620c0::t_ee1a7d99e2a754 417-420,426-485
+  s_0b72fe96da5da2::t_c7e77e920a6695 486-487
+qase-python-commons/src/qase/commons/client/api_v2_client.py
+  s_ebf8e640d620c0::t_8d1af6f94e99df 165-170,180
+qase-pytest/tests/tests_qase_pytest/integration/test_step_errors.py
+  s_ebf8e640d620c0::t_0f027812401280 71-74
+  s_ebf8e640d620c0::t_d38c2f1a10e850 14-17
+  s_ebf8e640d620c0::t_a17ef23fb94176 1-13,18-70,75-142
+qase-python-commons/src/qase/commons/reporters/core.py
+  s_ebf8e640d620c0::t_8d1af6f94e99df 65,343-345,348-349,351-352,354-357,359
+  s_ebf8e640d620c0::t_8e6e1436715877 346-347,350,353
+  s_ebf8e640d620c0::t_2b82f05ad5f4fb 358
+  s_ebf8e640d620c0::t_86f08f2de8894f 360
+qase-python-commons/tests/tests_qase_commons/test_status_mapping_config.py
+  s_ebf8e640d620c0::t_543237e4ef64f8 376-377,380,384,388,390-392
+  s_ebf8e640d620c0::t_7b9e5411e2ed29 140-175
+qase-python-commons/tests/tests_qase_commons/test_api_v2_client.py
+  s_ebf8e640d620c0::t_a626857dd1772e 78-94
+qase-pytest/src/qase/pytest/bdd.py
+  s_ebf8e640d620c0::t_8d1af6f94e99df 12,129-132,134-136,405-407
+qase-pytest/src/qase/pytest/decorators.py
+  s_ebf8e640d620c0::t_8d1af6f94e99df 279,284,291-298,300-305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b0ff76062545dac64618a0b14d073247bc0adb2b",
+  "prompts": {},
+  "sessions": {
+    "s_0b72fe96da5da2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d01c0c8c-29d9-4aae-a4ce-d61168f4b1f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    },
+    "s_ebf8e640d620c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebe82a2b-9a64-403e-9074-01193f052254",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
