@@ -1,3 +1,18 @@
+# qase-python-commons@5.1.10
+
+## What's new
+
+- Creating, checking and completing a run, and loading the project, environment, test plan and run links, are now retried on transient errors with the `testops.api.retries` and `testops.api.retryBackoff` settings. Before, only result and attachment uploads were retried, so one 429 or 5xx on run creation lost the whole session's results, and one on completion left the run open. Run creation is retried only on 429 and 503, because after a timeout or another 5xx the run may already exist. A retried completion checks the run status again, so a completed run is not completed twice.
+- Test plan selection (`testops.plan.id`) works on the EU cluster and on enterprise hosts. The plan was requested from `api.<host>` instead of `api-<host>`, which the API clients use, so the plan was not found and all tests ran. The request now also uses `testops.api.timeout` and reports errors through the reporter log.
+- In `testops_multi` mode, `run.tags` and `run.externalLink` set for a project are applied to that project's run. Before, every run got the global `testops.run` values. A project without its own values still gets the global ones.
+- `logging.console` and `logging.file` passed as strings are parsed as booleans, so `--qase-logging-console=false` and `-D qase-logging-console=false` turn console output off. Before, any non-empty string turned it on.
+- An unknown `mode` or `fallback` value now logs a warning that lists the valid values. Before, it was ignored silently and the reporter stayed off. `fallback: testops` and `fallback: testops_multi` log a warning too: only `report` works as a fallback.
+- Spaces around `QASE_PROFILERS` items are ignored, so `QASE_PROFILERS="network, db"` enables the database profiler.
+- `thread` in results now names the thread that ran the test. It used to be computed once, when the module was imported, so every result had the same value.
+- `QASE_TESTOPS_MULTI_DEFAULT_PROJECT` is read, as the configuration reference documents.
+- `report.connection.local.path` and `report.connection.local.format`, the layout shown in the reporter READMEs, are read as well. `report.connection.path` and `report.connection.format` take precedence when both are set.
+- New `ConfigManager.apply_variables()` applies `QASE_*` values from a framework's own variables. They take precedence over the config file, and environment variables take precedence over them.
+
 # qase-python-commons@5.1.9
 
 ## What's new
