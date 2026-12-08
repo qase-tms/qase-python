@@ -67,7 +67,8 @@ For migration guides between major versions, see [Upgrade Guide](docs/UPGRADE.md
 The reporter is configured via (in order of priority):
 
 1. **Environment variables** (`QASE_*`, highest priority)
-2. **Config file** (`qase.config.json`)
+2. **Robot variables** on the command line (`--variable QASE_*:value`)
+3. **Config file** (`qase.config.json`)
 
 ### Minimal Configuration
 

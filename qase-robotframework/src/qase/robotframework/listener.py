@@ -1,6 +1,7 @@
 import logging
 import pathlib
 import re
+import sys
 import time
 import uuid
 
@@ -20,6 +21,33 @@ from .types import STATUSES
 from .models import *
 
 
+def robot_cli_variables(argv=None) -> dict:
+    """QASE_* values passed as `--variable NAME:value` / `-v NAME:value`.
+
+    The listener is created before Robot exposes variables through BuiltIn,
+    so they are read from the command line, which pabot also forwards.
+    """
+    argv = sys.argv[1:] if argv is None else argv
+    values = []
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in ('-v', '--variable') and i + 1 < len(argv):
+            values.append(argv[i + 1])
+            i += 2
+            continue
+        if arg.startswith('--variable='):
+            values.append(arg[len('--variable='):])
+        i += 1
+
+    variables = {}
+    for value in values:
+        name, sep, val = value.partition(':')
+        if sep and name.startswith('QASE_'):
+            variables[name] = val
+    return variables
+
+
 def get_pool_id():
     return BuiltIn().get_variable_value('${PABOTQUEUEINDEX}', None)
 
@@ -37,6 +65,7 @@ class Listener:
 
     def __init__(self):
         config = ConfigManager()
+        config.apply_variables(robot_cli_variables())
         self.reporter = QaseCoreReporter(
             config, 'robotframework', 'qase-robotframework')
         self.runtime = QaseRuntimeSingleton.get_instance()
