@@ -1,3 +1,9 @@
+# qase-robotframework 7.0.2
+
+## Bug fixes
+
+- `--variable QASE_*` options are applied, as the README and usage guide show. Before, they were ignored, so `robot --variable QASE_MODE:testops ...` ran with the reporter off. Environment variables still take precedence over `--variable`, and `--variable` takes precedence over `qase.config.json`. Only options given on the command line are read: values passed through `robot.run()` or a variable file are not.
+
 # qase-robotframework 7.0.1
 
 ## Bug fixes
