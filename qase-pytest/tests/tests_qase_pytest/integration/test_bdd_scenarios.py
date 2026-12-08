@@ -414,10 +414,75 @@ def step_impl():
     pass
 """)
 
-    pytester.runpytest_subprocess("-v")
+    result = pytester.runpytest_subprocess("-v")
+    result.assert_outcomes(passed=1)
+    assert result.ret == 0
+    result.stdout.no_fnmatch_line("*INTERNALERROR*")
     results = _read_results(pytester)
     # The scenario is marked @qase.ignore — it must not appear in the report.
     assert results == []
+
+
+def test_ignored_scenario_does_not_leak_into_next_test(pytester):
+    _write_config(pytester)
+    _write_feature(
+        pytester,
+        "mixed.feature",
+        """
+Feature: Mixed
+  @qase.ignore
+  Scenario: Ignored one
+    Given a step
+
+  Scenario: Reported one
+    Given a step
+""",
+    )
+    pytester.makepyfile(test_mixed="""
+from pytest_bdd import scenarios, given
+
+scenarios("features/mixed.feature")
+
+@given("a step")
+def step_impl():
+    pass
+""")
+
+    result = pytester.runpytest_subprocess("-v")
+    result.assert_outcomes(passed=2)
+
+    results = _read_results(pytester)
+    assert [r["title"] for r in results] == ["Reported one"]
+    assert len(results[0]["steps"]) == 1
+
+
+def test_scenario_with_qase_muted_is_reported_muted(pytester):
+    _write_config(pytester)
+    _write_feature(
+        pytester,
+        "muted.feature",
+        """
+Feature: Muted
+  @qase.muted
+  Scenario: Known flaky
+    Given a step
+""",
+    )
+    pytester.makepyfile(test_muted="""
+from pytest_bdd import scenarios, given
+
+scenarios("features/muted.feature")
+
+@given("a step")
+def step_impl():
+    pass
+""")
+
+    pytester.runpytest_subprocess("-v")
+    results = _read_results(pytester)
+    assert len(results) == 1
+    # Same wire format as the @qase.muted() decorator.
+    assert results[0]["fields"]["muted"] == "true"
 
 
 def test_bdd_and_plain_pytest_coexist(pytester):

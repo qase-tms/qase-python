@@ -62,8 +62,7 @@ class QaseCoreReporter:
         self.profilers = []
         self.overhead = 0
 
-        # Initialize status mapping
-        self.status_mapping = StatusMapping.from_dict(self.config.status_mapping)
+        self.status_mapping = self._build_status_mapping(self.config.status_mapping)
         if not self.status_mapping.is_empty():
             self.logger.log_debug(f"Status mapping initialized: {self.status_mapping}")
 
@@ -340,6 +339,24 @@ class QaseCoreReporter:
         except Exception as e:
             self.logger.log('Failed to load test plan from Qase TestOps', 'info')
             self.logger.log(e, 'error')
+
+    def _build_status_mapping(self, mapping) -> StatusMapping:
+        if not isinstance(mapping, dict):
+            self.logger.log_warning(
+                "Status mapping must be a dictionary, "
+                f"got {type(mapping).__name__}; ignoring it")
+            return StatusMapping()
+
+        statuses = StatusMapping.VALID_STATUSES
+        valid = {}
+        for source, target in mapping.items():
+            if source in statuses and target in statuses:
+                valid[source] = target
+            else:
+                self.logger.log_warning(
+                    f"Ignoring status mapping '{source}={target}': valid statuses are "
+                    f"{', '.join(sorted(statuses))}")
+        return StatusMapping.from_dict(valid)
 
     def _fallback_setup(self) -> Union[QaseReport, None]:
         if self.config.fallback == Mode.report:
