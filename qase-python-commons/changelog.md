@@ -1,3 +1,10 @@
+# qase-python-commons@5.1.9
+
+## What's new
+
+- An invalid `statusMapping` rule no longer stops the reporter from starting. A rule with an unknown status (for example `Invalid=failed`, or a target such as `untested`) raised an error during initialization, which aborted the pytest session with `INTERNALERROR`. Invalid rules are now skipped with a warning and the valid ones are applied, as the status mapping documentation describes.
+- Non-string field and parameter values no longer make Qase reject the whole batch of results. The API accepts strings only, so a value such as `qase.fields(("layer", 3))` or a numeric Robot Framework variable in `qase.params` caused every result in its batch to be lost. Such values are now converted to strings before sending.
+
 # qase-python-commons@5.1.8
 
 ## What's new
