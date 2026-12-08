@@ -299,7 +299,12 @@ class TestStepErrorAndAfterScenario:
         bdd.pytest_bdd_after_scenario(
             request=MagicMock(), feature=feature, scenario=scenario
         )
-        assert pytest_plugin.runtime.result is None
+        # The item is switched to ignored instead of nulling the result, which
+        # crashed the makereport hook with INTERNALERROR.
+        assert pytest_plugin.ignore is True
+        assert pytest_plugin.runtime.result is not None
+        assert pytest_plugin.runtime.steps == {}
+        assert bdd._current is None
 
     def test_after_scenario_no_skipped_when_all_passed(self):
         bdd, pytest_plugin, feature, scenario, step_a, step_b = self._setup_two_steps()

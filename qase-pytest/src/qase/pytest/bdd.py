@@ -9,6 +9,7 @@ import warnings as _warnings
 from typing import Iterable, Optional
 
 from qase.commons.models.relation import Relation, SuiteData
+from qase.commons.models.result import Field
 from qase.commons.models.step import Step, StepGherkinData, StepType
 
 
@@ -125,10 +126,14 @@ class QasePytestBddPlugin:
         runtime = getattr(self._pytest_plugin, "runtime", None)
         if runtime is None or self._current is None:
             return
-        # Honor @qase.ignore: when set, drop the result so the reporter
-        # doesn't emit it.
+        # @qase.ignore is only known once the scenario runs, after the plugin
+        # already started the item, so switch the item to ignored here. The
+        # result object stays in place: teardown hooks may still call
+        # qase.attach() on it.
         if getattr(runtime.result, "ignore", False):
-            runtime.result = None
+            self._pytest_plugin.ignore = True
+            runtime.steps = {}
+            runtime.step_id = None
             self._current = None
             return
         # Steps after the last reached one were skipped because of a prior failure.
@@ -397,6 +402,9 @@ def enrich_result_from_scenario(result, feature, scenario) -> None:
     if parsed["tags"]:
         result.add_tags(parsed["tags"])
     result.muted = parsed["muted"]
+    # The API reads muted from fields, as for the @qase.muted() decorator.
+    if parsed["muted"]:
+        result.add_field(Field("muted", "true"))
     result.ignore = parsed["ignore"]
 
     expand_pytest_bdd_example_params(result)

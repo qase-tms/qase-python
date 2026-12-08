@@ -1,3 +1,12 @@
+# qase-pytest 9.0.3
+
+## Bug fixes
+
+- pytest-bdd: a scenario tagged `@qase.ignore` no longer aborts the session with `INTERNALERROR`. The scenario is left out of the report and the following tests run and are reported as usual.
+- pytest-bdd: a scenario tagged `@qase.muted` is now reported to Qase as muted, the same way as a test decorated with `@qase.muted()`.
+- `qase.step` no longer replaces an `AttributeError` raised in the step body with `RuntimeError: generator didn't stop after throw()`. The test now fails with the original error.
+- `pytest.fail()` and `pytest.skip()` inside `qase.step` now finish the step as `failed` and `skipped`. Previously the step was left unfinished and sent as `skipped`, and steps that followed were nested under it.
+
 # qase-pytest 9.0.2
 
 ## Bug fixes

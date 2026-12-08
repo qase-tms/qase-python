@@ -137,6 +137,42 @@ class TestStatusMappingReporterIntegration:
         finally:
             os.unlink(config_file)
 
+    def test_qase_core_reporter_skips_invalid_status_mapping_rules(self):
+        """An invalid rule is dropped with a warning; the reporter still starts."""
+        config_data = {
+            "statusMapping": {
+                "Invalid": "failed",
+                "skipped": "untested",
+                "invalid": "failed",
+            },
+            "mode": "off"
+        }
+
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            json.dump(config_data, f)
+            config_file = f.name
+
+        try:
+            config_manager = ConfigManager(config_file)
+            with patch.object(config_manager.logger, "log_warning") as warn:
+                reporter = QaseCoreReporter(config_manager)
+
+            assert reporter.status_mapping.mapping == {"invalid": "failed"}
+            warned = " ".join(c.args[0] for c in warn.call_args_list)
+            assert "Invalid=failed" in warned
+            assert "skipped=untested" in warned
+        finally:
+            os.unlink(config_file)
+
+    def test_qase_core_reporter_ignores_non_dict_status_mapping(self):
+        config_manager = ConfigManager("/nonexistent/path.json")
+        config_manager.config.status_mapping = ["invalid=failed"]
+        with patch.object(config_manager.logger, "log_warning") as warn:
+            reporter = QaseCoreReporter(config_manager)
+
+        assert reporter.status_mapping.is_empty()
+        warn.assert_called_once()
+
     def test_qase_core_reporter_status_mapping_empty(self):
         """Test QaseCoreReporter initialization with empty status mapping."""
         config_data = {"mode": "off"}
@@ -337,23 +373,23 @@ class TestStatusMappingEdgeCases:
 
     def test_status_mapping_case_sensitivity(self):
         """Test that status mapping configuration is case sensitive."""
-        # Test that configuration with uppercase status names fails validation
+        # An uppercase status name is not a valid status: the rule is ignored
+        # and the reporter keeps working.
         config_data = {
             "statusMapping": {
-                "INVALID": "failed"  # Uppercase - should cause validation error
+                "INVALID": "failed"
             },
             "mode": "off"
         }
-        
+
         with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
             json.dump(config_data, f)
             config_file = f.name
-        
+
         try:
-            # This should raise an exception because "INVALID" is not a valid status
-            with pytest.raises(Exception):  # StatusMappingError will be raised
-                config_manager = ConfigManager(config_file)
-                reporter = QaseCoreReporter(config_manager)
+            config_manager = ConfigManager(config_file)
+            reporter = QaseCoreReporter(config_manager)
+            assert reporter.status_mapping.is_empty()
         finally:
             os.unlink(config_file)
         

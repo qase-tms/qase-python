@@ -66,7 +66,9 @@ class QasePytestPlugin:
 
     def finish_step(self, id, exception=None):
         status = PYTEST_TO_QASE_STATUS['PASSED']
-        if exception:
+        if isinstance(exception, pytest.skip.Exception):
+            status = PYTEST_TO_QASE_STATUS['SKIPPED']
+        elif exception is not None:
             status = PYTEST_TO_QASE_STATUS['FAILED']
 
         self.runtime.finish_step(id, status=status)

@@ -162,6 +162,12 @@ class ApiV2Client(ApiV1Client):
             # Hack to match old TestOps API
             if param == "":
                 result.params[key] = "empty"
+            elif not isinstance(param, str):
+                # The API accepts strings only; one int here rejects the whole batch.
+                result.params[key] = str(param)
+
+        fields = {key: value if value is None or isinstance(value, str) else str(value)
+                  for key, value in result.fields.items()}
 
         result_model_v2 = ResultCreate(
             id=result.id,
@@ -171,7 +177,7 @@ class ApiV2Client(ApiV1Client):
             execution=ResultExecution(status=result.execution.status, duration=result.execution.duration,
                                       start_time=result.execution.start_time, end_time=result.execution.end_time,
                                       stacktrace=result.execution.stacktrace, thread=result.execution.thread),
-            fields=ResultCreateFields.from_dict(result.fields),
+            fields=ResultCreateFields.from_dict(fields),
             attachments=[attach.hash for attach in attached],
             steps=steps,
             steps_type=ResultStepsType.CLASSIC,

@@ -276,27 +276,33 @@ class qase:
         ...     print("smthng")
         """
         plugin = None
-        id = str(uuid.uuid4())
+        step_id = None
         try:
             plugin = QasePytestPluginSingleton.get_instance()
             step = Step(
                 step_type=StepType.TEXT,
-                id=id,
+                id=str(uuid.uuid4()),
                 data=StepTextData(
                     action=title,
                     expected_result=expected if expected else None,
                 )
             )
             plugin.start_step(step)
+            step_id = step.id
+        except (PluginNotInitializedException, AttributeError):
+            # Reporter is not active: run the body without recording a step.
+            pass
+
+        # Kept outside the setup try: errors from the step body must reach
+        # the test unchanged. BaseException covers pytest.fail/pytest.skip.
+        try:
             yield
-            plugin.finish_step(id=step.id)
-        except PluginNotInitializedException:
-            yield
-        except AttributeError:
-            yield
-        except Exception as e:
-            plugin.finish_step(id=id, exception=e)
-            raise e
+        except BaseException as e:
+            if step_id is not None:
+                plugin.finish_step(id=step_id, exception=e)
+            raise
+        if step_id is not None:
+            plugin.finish_step(id=step_id)
 
     @staticmethod
     def parametrize_ignore(

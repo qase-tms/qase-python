@@ -75,3 +75,20 @@ def test_untested_step_is_sent_as_skipped():
     prepared = _client()._prepare_result("DEMO", _result_with_step("untested"))
 
     assert prepared.steps[0].execution.status == ResultStepStatus.SKIPPED
+
+
+def test_non_string_fields_and_params_are_sent_as_strings():
+    # The API model accepts strings only; one int used to reject the whole batch.
+    result = _result("test something", "sig-1")
+    result.fields["layer"] = 3
+    result.fields["custom_flag"] = True
+    result.fields["description"] = None
+    result.params["count"] = 5
+    result.params["name"] = "x"
+
+    prepared = _client()._prepare_result("DEMO", result)
+
+    assert prepared.fields.layer == "3"
+    assert prepared.fields.additional_properties["custom_flag"] == "True"
+    assert prepared.fields.description is None
+    assert prepared.params == {"count": "5", "name": "x"}
