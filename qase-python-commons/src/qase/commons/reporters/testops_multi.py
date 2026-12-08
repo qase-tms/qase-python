@@ -222,22 +222,19 @@ class QaseTestOpsMulti:
                 self.project_runs[project_code] = run_id_int
                 continue
 
-            # Create new test run
+            project_run = project_data['config'].run
+            run_kwargs = dict(
+                project_code=project_code,
+                title=run_title,
+                description=run_description,
+                environment_id=environment_id,
+                # Unset per-project values fall back to the global testops.run ones.
+                tags=(project_run.tags or None) if project_run else None,
+                external_link=project_run.external_link if project_run else None,
+            )
             if plan_id:
-                created_run_id = self.client.create_test_run(
-                    project_code=project_code,
-                    title=run_title,
-                    description=run_description,
-                    plan_id=plan_id,
-                    environment_id=environment_id
-                )
-            else:
-                created_run_id = self.client.create_test_run(
-                    project_code=project_code,
-                    title=run_title,
-                    description=run_description,
-                    environment_id=environment_id
-                )
+                run_kwargs['plan_id'] = plan_id
+            created_run_id = self.client.create_test_run(**run_kwargs)
             
             # Store run_id as int (API expects int)
             self.project_runs[project_code] = int(created_run_id) if isinstance(created_run_id, str) else created_run_id

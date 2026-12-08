@@ -17,13 +17,39 @@ class ConfigManager:
         
         self.__load_file_config()
         self.__load_env_config()
-        
+        self.__init_logger()
+
+    def __init_logger(self):
         # Re-initialize logger with proper logging options after config is loaded
         logging_options = LoggingOptions(
             console=self.config.logging.console if self.config.logging.console is not None else True,
             file=self.config.logging.file if self.config.logging.file is not None else self.config.debug
         )
         self.logger = Logger(debug=self.config.debug, logging_options=logging_options)
+
+    def apply_variables(self, variables: dict):
+        """Apply QASE_* values from a framework's own variables, e.g. Robot `--variable`.
+
+        They rank between the config file and the environment: a key that is
+        set in the environment keeps the environment's value.
+        """
+        applied = False
+        for key, value in variables.items():
+            if not key.startswith('QASE_') or os.environ.get(key, '').strip():
+                continue
+            if value is None or not str(value).strip():
+                continue
+            with self.__option(key):
+                self.__apply_env_var(key, str(value))
+                applied = True
+        if applied:
+            self.__init_logger()
+
+    def __set_mode(self, name: str, value, setter):
+        if not setter(value):
+            valid = ", ".join(m.value for m in Mode)
+            self.logger.log(
+                f"Ignoring unknown {name} '{value}': valid values are {valid}", "warning")
 
     def validate_config(self):
         errors: list[str] = []
@@ -75,11 +101,11 @@ class ConfigManager:
 
         with self.__option("mode"):
             if config.get("mode"):
-                self.config.set_mode(config.get("mode"))
+                self.__set_mode("mode", config.get("mode"), self.config.set_mode)
 
         with self.__option("fallback"):
             if config.get("fallback"):
-                self.config.set_fallback(config.get("fallback"))
+                self.__set_mode("fallback", config.get("fallback"), self.config.set_fallback)
 
         with self.__option("environment"):
             if config.get("environment"):
@@ -216,6 +242,11 @@ class ConfigManager:
             if report.get("driver"):
                 self.config.report.set_driver(report.get("driver"))
 
+        # The reporter READMEs nest these under `connection.local`; flat keys win.
+        local = connection.get("local")
+        if isinstance(local, dict):
+            connection = {**local, **{k: v for k, v in connection.items() if k != "local"}}
+
         with self.__option("report.connection.path"):
             if connection.get("path"):
                 self.config.report.connection.set_path(connection.get("path"))
@@ -254,10 +285,10 @@ class ConfigManager:
 
     def __apply_env_var(self, key: str, value: str):
         if key == 'QASE_MODE':
-            self.config.set_mode(value)
+            self.__set_mode("mode", value, self.config.set_mode)
 
         if key == 'QASE_FALLBACK':
-            self.config.set_fallback(value)
+            self.__set_mode("fallback", value, self.config.set_fallback)
 
         if key == 'QASE_ENVIRONMENT':
             self.config.set_environment(value)
@@ -267,6 +298,9 @@ class ConfigManager:
 
         if key == 'QASE_PROFILERS':
             self.config.set_profilers(value.split(','))
+
+        if key == 'QASE_TESTOPS_MULTI_DEFAULT_PROJECT':
+            self.config.testops_multi.set_default_project(value.strip())
 
         if key == 'QASE_PROFILER_NETWORK_EXCLUDE_HOSTS':
             self.config.network_profiler.set_exclude_hosts(

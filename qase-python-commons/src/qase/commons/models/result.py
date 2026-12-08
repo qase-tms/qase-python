@@ -23,14 +23,15 @@ class Execution(BaseModel):
                  end_time: int = 0,
                  duration: int = 0,
                  stacktrace: Optional[str] = None,
-                 thread: Optional[str] = QaseUtils.get_thread_name()
+                 thread: Optional[str] = None
                  ):
         self.start_time = QaseUtils.get_real_time()
         self.status = status
         self.end_time = end_time
         self.duration = duration
         self.stacktrace = stacktrace
-        self.thread = thread
+        # Computed per result: a default argument is evaluated once at import.
+        self.thread = thread if thread is not None else QaseUtils.get_thread_name()
 
     def set_status(self, status: Optional[str]):
         if status is None:

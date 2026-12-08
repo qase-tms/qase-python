@@ -8,8 +8,8 @@ from qase.api_client_v1.models.attachmentupload import Attachmentupload
 from qase.api_client_v1.configuration import Configuration
 from .. import Logger
 from .base_api_client import BaseApiClient
-from ..retry import send_with_retry
-from ..util.api_host import get_web_app_url
+from ..retry import send_with_retry, is_rejected_before_processing
+from ..util.api_host import get_api_url, get_web_app_url
 from ..exceptions.reporter import ReporterException
 from ..models import Attachment
 from ..models.config.framework import Video, Trace
@@ -33,10 +33,7 @@ class ApiV1Client(BaseApiClient):
             configuration.retries = 0
             host = self.config.testops.api.host
             self.web = get_web_app_url(host)
-            if host == 'qase.io':
-                configuration.host = f'https://api.{host}/v1'
-            else:
-                configuration.host = f'https://api-{host}/v1'
+            configuration.host = get_api_url(host, 'v1')
 
             self.client = ApiClient(configuration)
             self.logger.log_debug("API client prepared")
@@ -44,12 +41,22 @@ class ApiV1Client(BaseApiClient):
             self.logger.log(f"Error at preparing API client: {e}", "error")
             raise ReporterException(e)
 
+    def _with_retry(self, call, retry_if=None):
+        kwargs = {} if retry_if is None else {"retry_if": retry_if}
+        return send_with_retry(
+            call,
+            attempts=self.config.testops.api.retries,
+            backoff=self.config.testops.api.retry_backoff,
+            logger=self.logger,
+            **kwargs,
+        )
+
     def get_project(self, project_code: str) -> Union[Project, None]:
         try:
             self.logger.log_debug(f"Getting project {project_code}")
-            response = ProjectsApi(self.client).get_project(
+            response = self._with_retry(lambda: ProjectsApi(self.client).get_project(
                 code=project_code, _request_timeout=self.config.testops.api.timeout
-            )
+            ))
             if hasattr(response, 'result'):
                 self.logger.log_debug(f"Project {project_code} found: {response.result.to_json()}")
                 return response.result
@@ -62,9 +69,9 @@ class ApiV1Client(BaseApiClient):
         try:
             self.logger.log_debug(f"Getting environment {environment}")
             api_instance = EnvironmentsApi(self.client)
-            response = api_instance.get_environments(
+            response = self._with_retry(lambda: api_instance.get_environments(
                 code=project_code, _request_timeout=self.config.testops.api.timeout
-            )
+            ))
             if hasattr(response, 'result') and hasattr(response.result, 'entities'):
                 for env in response.result.entities:
                     if env.slug == environment:
@@ -81,9 +88,9 @@ class ApiV1Client(BaseApiClient):
         try:
             self.logger.log_debug(f"Getting configurations for project {project_code}")
             api_instance = ConfigurationsApi(self.client)
-            response = api_instance.get_configurations(
+            response = self._with_retry(lambda: api_instance.get_configurations(
                 code=project_code, _request_timeout=self.config.testops.api.timeout
-            )
+            ))
             if hasattr(response, 'result') and hasattr(response.result, 'entities'):
                 return response.result.entities
             return []
@@ -150,20 +157,26 @@ class ApiV1Client(BaseApiClient):
     def complete_run(self, project_code: str, run_id: int) -> None:
         api_runs = RunsApi(self.client)
         self.logger.log_debug(f"Completing run {run_id}")
-        res = api_runs.get_run(
-            project_code, run_id, _request_timeout=self.config.testops.api.timeout
-        ).result
-        if res.status == 1:
-            self.logger.log_debug(f"Run {run_id} already completed")
-            return
+        timeout = self.config.testops.api.timeout
+
+        # The status is re-read on every attempt, so a retry after a lost
+        # response finds the run completed instead of completing it twice.
+        def complete() -> bool:
+            run = api_runs.get_run(project_code, run_id, _request_timeout=timeout).result
+            if run.status == 1:
+                return False
+            api_runs.complete_run(project_code, run_id, _request_timeout=timeout)
+            return True
+
         try:
-            api_runs.complete_run(
-                project_code, run_id, _request_timeout=self.config.testops.api.timeout
-            )
-            self.logger.log(f"Test run link: {self.web}/run/{project_code}/dashboard/{run_id}", "info")
+            completed_now = self._with_retry(complete)
         except Exception as e:
             self.logger.log(f"Error at completing run {run_id}: {e}", "error")
             raise ReporterException(e)
+        if completed_now:
+            self.logger.log(f"Test run link: {self.web}/run/{project_code}/dashboard/{run_id}", "info")
+        else:
+            self.logger.log_debug(f"Run {run_id} already completed")
 
     def _upload_attachment(self, project_code: str, attachment: Union[Attachment, List[Attachment]]) -> List[Attachmentupload]:
         """
@@ -303,7 +316,13 @@ class ApiV1Client(BaseApiClient):
         return all_uploaded
 
     def create_test_run(self, project_code: str, title: str, description: str, plan_id=None,
-                        environment_id=None) -> str:
+                        environment_id=None, tags=None, external_link=None) -> str:
+        # testops_multi passes per-project values; None means the global ones.
+        if tags is None:
+            tags = self.config.testops.run.tags
+        if external_link is None:
+            external_link = self.config.testops.run.external_link
+
         # Process configurations
         configuration_ids = []
         
@@ -320,7 +339,7 @@ class ApiV1Client(BaseApiClient):
             plan_id=(int(plan_id) if plan_id else plan_id),
             is_autotest=True,
             start_time=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
-            tags=self.config.testops.run.tags
+            tags=tags
         )
         
         # Add configurations if any found
@@ -328,17 +347,23 @@ class ApiV1Client(BaseApiClient):
             kwargs['configurations'] = configuration_ids
         
         try:
-            result = RunsApi(self.client).create_run(
-                code=project_code,
-                run_create=RunCreate(**{k: v for k, v in kwargs.items() if v is not None}),
-                _request_timeout=self.config.testops.api.timeout
+            run_create = RunCreate(**{k: v for k, v in kwargs.items() if v is not None})
+            # A run has no idempotency key: retry only when the server
+            # certainly rejected the request, or a lost response duplicates it.
+            result = self._with_retry(
+                lambda: RunsApi(self.client).create_run(
+                    code=project_code,
+                    run_create=run_create,
+                    _request_timeout=self.config.testops.api.timeout
+                ),
+                retry_if=is_rejected_before_processing,
             )
 
             run_id = result.result.id
             
             # Update external link if configured
-            if self.config.testops.run.external_link and run_id:
-                self.update_external_link(project_code, run_id)
+            if external_link and run_id:
+                self.update_external_link(project_code, run_id, external_link)
 
             return run_id
 
@@ -348,9 +373,9 @@ class ApiV1Client(BaseApiClient):
 
     def check_test_run(self, project_code: str, run_id: int) -> bool:
         api_runs = RunsApi(self.client)
-        run = api_runs.get_run(
+        run = self._with_retry(lambda: api_runs.get_run(
             code=project_code, id=run_id, _request_timeout=self.config.testops.api.timeout
-        )
+        ))
         if run.result.id:
             return True
         return False
@@ -371,10 +396,10 @@ class ApiV1Client(BaseApiClient):
             run_public = RunPublic(status=True)
             
             # Call the API to enable public report
-            response = api_runs.update_run_publicity(
+            response = self._with_retry(lambda: api_runs.update_run_publicity(
                 project_code, run_id, run_public,
                 _request_timeout=self.config.testops.api.timeout
-            )
+            ))
             
             # Extract the public URL from response
             if response.result and response.result.url:
@@ -389,13 +414,14 @@ class ApiV1Client(BaseApiClient):
             self.logger.log(f"Error at enabling public report for run {run_id}: {e}", "error")
             return None
 
-    def update_external_link(self, project_code: str, run_id: int):
+    def update_external_link(self, project_code: str, run_id: int, external_link=None):
         """Update external link for a test run"""
         try:
             from qase.api_client_v1.models.runexternal_issues import RunexternalIssues
             from qase.api_client_v1.models.runexternal_issues_links_inner import RunexternalIssuesLinksInner
             
-            external_link = self.config.testops.run.external_link
+            if external_link is None:
+                external_link = self.config.testops.run.external_link
             api_type = external_link.to_api_type()
             
             run_external_issues = RunexternalIssues(
@@ -408,11 +434,11 @@ class ApiV1Client(BaseApiClient):
                 ]
             )
             
-            RunsApi(self.client).run_update_external_issue(
+            self._with_retry(lambda: RunsApi(self.client).run_update_external_issue(
                 code=project_code,
                 runexternal_issues=run_external_issues,
                 _request_timeout=self.config.testops.api.timeout
-            )
+            ))
             
             self.logger.log(f"External link updated for run {run_id}: {external_link.link}", "debug")
             

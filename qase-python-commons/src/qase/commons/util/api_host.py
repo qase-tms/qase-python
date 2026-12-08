@@ -10,6 +10,13 @@ CLUSTER_APP_HOSTS = {
 }
 
 
+def get_api_url(host: str, version: str) -> str:
+    """Return the API base URL, e.g. `https://api-eu.qase.io/v1` for `eu.qase.io`."""
+    if host == DEFAULT_HOST:
+        return f'https://api.{DEFAULT_HOST}/{version}'
+    return f'https://api-{host}/{version}'
+
+
 def resolve_cluster_app_url(host: str) -> Optional[str]:
     """Return the web app URL of a known Qase cluster, or None for any other host."""
     # Mirrors how a host fragment becomes the API base URL: `https://api-<host>`.
