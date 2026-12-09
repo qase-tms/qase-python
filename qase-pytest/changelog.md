@@ -1,3 +1,10 @@
+# qase-pytest 9.0.4
+
+## Bug fixes
+
+- With pytest-xdist, results a worker failed to send keep the run open, as they do without xdist. The controller completes the run but the workers send the results, so the run used to be marked complete over partial data. In `testops_multi` mode only the affected project's run is left open. The fallback reporter is not applied to those results.
+- With pytest-xdist in `report` mode, workers no longer prepare the local report again. Each worker used to wipe the report directory on start, which could remove results other workers had already written.
+
 # qase-pytest 9.0.3
 
 ## Bug fixes
