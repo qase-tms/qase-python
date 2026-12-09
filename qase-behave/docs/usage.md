@@ -102,7 +102,7 @@ Feature: User Management
     Then I should see a confirmation message
 ```
 
-**Note:** Use underscores (`_`) instead of spaces in field values. They will be automatically converted to spaces.
+**Note:** Behave tags cannot contain spaces. The reporter replaces every underscore (`_`) in a field value with a space, so `User_is_not_registered` becomes `User is not registered`. A field value cannot contain an underscore.
 
 ---
 
@@ -172,6 +172,8 @@ Feature: Authentication
     # Tags: smoke, regression
     Given a passing condition
 ```
+
+Other `@qase.*` tags on a Feature or Rule also apply to its scenarios. Fields are merged, with the scenario's own values winning. A scenario's own `@qase.id`, `@qase.project_id` and `@qase.suite` replace the ones set on the Feature. `@qase.ignore` on a Feature ignores all its scenarios.
 
 ---
 

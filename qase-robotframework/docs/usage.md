@@ -317,6 +317,8 @@ robot --listener qase.robotframework.Listener \
     tests/
 ```
 
+The reporter reads `QASE_*` variables passed with `--variable` or `-v` on the command line. Environment variables take precedence over them, and they take precedence over the config file. Variables set in variable files or passed to `robot.run()` are not read.
+
 ### Run Specific Suite
 
 ```sh
@@ -334,6 +336,10 @@ robot --listener qase.robotframework.Listener --include smoke tests/
 ```sh
 pabot --listener qase.robotframework.Listener tests/
 ```
+
+All pabot processes report to one test run in `testops`, `testops_multi` and `report` modes. The first process starts the run and stores its state in `<outputdir>/pabot_results/qase.run`. The other processes wait for it for up to 300 seconds.
+
+> **Note:** In `testops` and `testops_multi` modes, the run is completed by the process that pabot hands out last. That process can finish before the others, so the run can be completed while other processes are still sending results. To avoid this, turn off run completion (`testops.run.complete`, or `run.complete` of each project in `testops_multi`) and complete the run yourself.
 
 ### With Existing Test Run
 

@@ -14,7 +14,7 @@ Qase Pytest Reporter enables seamless integration between your Pytest tests and 
 - Support for parameterized tests
 - Multi-project reporting support
 - Flexible configuration (file, environment variables, CLI)
-- Built-in support for Playwright-based tests
+- Attaches Playwright videos and traces when pytest-playwright records them
 
 ## Installation
 
@@ -76,7 +76,7 @@ The reporter is configured via (in order of priority):
 | `mode` | `QASE_MODE` | `--qase-mode` | Set to `testops` to enable reporting |
 | `testops.project` | `QASE_TESTOPS_PROJECT` | `--qase-testops-project` | Your Qase project code |
 | `testops.api.token` | `QASE_TESTOPS_API_TOKEN` | `--qase-testops-api-token` | Your Qase API token |
-| `testops.api.host` | `QASE_TESTOPS_API_HOST` | — | `qase.io` (US cluster, the default) or `eu.qase.io` (EU cluster). Required if your workspace is on the EU cluster |
+| `testops.api.host` | `QASE_TESTOPS_API_HOST` | `--qase-testops-api-host` | `qase.io` (US cluster, the default) or `eu.qase.io` (EU cluster). Required if your workspace is on the EU cluster |
 
 ### Example `qase.config.json`
 
@@ -174,8 +174,8 @@ def test_not_reported():
 | Pytest Result | Qase Status |
 |---------------|-------------|
 | Passed | `passed` |
-| Failed (AssertionError) | `failed` |
-| Failed (other exception) | `invalid` |
+| Failed in the test body (any exception) | `failed` |
+| Error in setup or teardown (fixtures) | `invalid` |
 | Skipped | `skipped` |
 
 ### Attachments
@@ -197,6 +197,10 @@ def test_with_attachments():
 
     assert True
 ```
+
+### Playwright
+
+If a test uses the `page` fixture from pytest-playwright and you run pytest with its `--video` or `--tracing` option (any value except `off`), the reporter attaches the `video.webm` and `trace.zip` files that pytest-playwright saves to its `--output` directory (`test-results` by default). These options are read from the pytest command line only; they cannot be set in the Qase config.
 
 ### Test Steps
 
@@ -263,6 +267,8 @@ pytest --qase-testops-run-id=123
 pytest --qase-testops-plan-id=456
 ```
 
+Only tests linked to a case in the plan run; tests without a Qase ID are not run. Plan selection works only in `testops` mode.
+
 ## Requirements
 
 - Python >= 3.9
@@ -328,8 +334,8 @@ Place tags on the `Scenario` line so they reach the plugin via
 | `@qase.id=123` | Link to test case 123 |
 | `@qase.id=123,124` | Link to multiple test cases |
 | `@qase.project_id.CODE=1,2` | Multi-project link |
-| `@qase.ignore` | Skip the scenario from reporting |
-| `@qase.muted` | Do not let this scenario fail the run |
+| `@qase.ignore` | Exclude the scenario from reporting (it still runs) |
+| `@qase.muted` | Report the result as muted: it does not affect the test run status |
 | `@qase.suite=A.B.C` | Override suite (dot for nesting) |
 | `@qase.severity=critical` | Set severity field |
 | `@qase.priority=high` | Set priority field |

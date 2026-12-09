@@ -133,16 +133,6 @@ def test_login():
     assert True
 ```
 
-### Suite with Description
-
-```python
-from qase.pytest import qase
-
-@qase.suite("Authentication", "Tests for user authentication flows")
-def test_login():
-    assert True
-```
-
 ### Nested Suites
 
 Use dot notation to create nested suite hierarchy:
@@ -345,7 +335,7 @@ def open_login_page():
     # Implementation
     pass
 
-@qase.step("Enter username '{username}'")
+@qase.step("Enter username")
 def enter_username(username):
     # Implementation
     pass
@@ -496,8 +486,8 @@ Send test results to multiple Qase projects simultaneously using `@qase.project_
 ```python
 from qase.pytest import qase
 
-@qase.project_id("PROJ1", 1, 2)  # IDs 1, 2 in PROJ1
-@qase.project_id("PROJ2", 10)    # ID 10 in PROJ2
+@qase.project_id("PROJ1", [1, 2])  # IDs 1, 2 in PROJ1
+@qase.project_id("PROJ2", 10)      # ID 10 in PROJ2
 def test_shared_functionality():
     assert True
 ```
@@ -549,6 +539,8 @@ Run only tests from a specific test plan:
 ```sh
 pytest --qase-testops-plan-id=456
 ```
+
+Test plan selection works only in `testops` mode. In `report` and `testops_multi` modes the plan is not loaded and all tests run. Only tests linked to a case in the plan run: a test without a Qase ID (`@qase.id()`, or the `@qase.id=` tag for pytest-bdd scenarios) is not run.
 
 ### With Environment
 

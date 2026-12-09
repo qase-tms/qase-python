@@ -172,9 +172,9 @@ Each step's status is determined by its response validation:
 
 | Stage Result | Step Status |
 |--------------|-------------|
-| All assertions pass | Passed |
-| Assertion fails | Failed |
-| Request error | Invalid |
+| Stage passes | Passed |
+| Stage fails (assertion or request error) | Failed |
+| Stage after a failed stage | Skipped |
 
 ---
 
@@ -183,9 +183,9 @@ Each step's status is determined by its response validation:
 | Tavern Result | Qase Status |
 |---------------|-------------|
 | All stages pass | `passed` |
-| Stage assertion fails | `failed` |
-| Stage request error | `invalid` |
-| Test skipped | `skipped` |
+| A stage fails (assertion or request error) | `failed` |
+| Setup or teardown error (for example, a failing fixture) | `invalid` |
+| Skipped before it runs (for example, with a `skip` mark) | `invalid` |
 
 ---
 
@@ -493,8 +493,8 @@ variables:
 
 ### QaseID Not Recognized
 
-1. Ensure format is exactly `QaseID=123` (case-sensitive)
-2. No spaces around `=`
+1. Use the format `QaseID=123`. The match is case-insensitive, so `qaseid=123` also works
+2. No space before `=`. A space after `=` is allowed
 3. Multiple IDs use commas without spaces: `QaseID=1,2,3`
 
 ### Steps Not Showing
