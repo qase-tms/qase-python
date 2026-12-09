@@ -47,6 +47,7 @@ testing = [
     "pytest",
     "pytest-cov",
     "pytest-bdd>=7.0,<10.0",
+    "pytest-xdist",
 ]
 
 [tool.tox]

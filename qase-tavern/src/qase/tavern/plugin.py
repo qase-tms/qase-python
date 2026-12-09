@@ -1,17 +1,28 @@
 import json
+import os
 import uuid
 import re
 from typing import Tuple, List
 
 import pytest
+from filelock import FileLock
 
 from qase.commons.models import Runtime, Result, Relation, Attachment
 from qase.commons.models.relation import SuiteData
 from qase.commons.models.step import Step, StepType, StepTextData
 from qase.commons.utils import QaseUtils
+from qase.commons.reporters import QaseReport
+
+try:
+    from xdist import is_xdist_controller
+except ImportError:
+    def is_xdist_controller(*args, **kwargs):
+        return True
 
 
 class QasePytestPlugin:
+    # The xdist controller passes its run to the workers through this file.
+    run_file = "qase_tavern.run"
 
     def __init__(
             self,
@@ -34,13 +45,57 @@ class QasePytestPlugin:
         return hasattr(item, "spec")
 
     def pytest_sessionstart(self, session):
-        if self.owns_run:
+        if not self.owns_run:
+            return
+        if is_xdist_controller(session):
             self.run_id = self.reporter.start_run()
+            with FileLock(f"{self.run_file}.lock"):
+                with open(self.run_file, "w") as run_file:
+                    # JSON keeps the dict of run ids used by testops_multi mode.
+                    run_file.write(json.dumps(self.run_id))
+        else:
+            self._load_shared_run()
 
     def pytest_sessionfinish(self, session, exitstatus):
-        if self.owns_run:
-            self.reporter.complete_worker()
+        if not self.owns_run:
+            return
+        self.reporter.complete_worker()
+        if is_xdist_controller(session):
+            if os.path.exists(self.run_file):
+                os.remove(self.run_file)
+        else:
+            workeroutput = getattr(session.config, "workeroutput", None)
+            if workeroutput is not None:
+                workeroutput["qase_undelivered"] = self.reporter.undelivered_results()
+        # Without -n, xdist reports no controller, so this also covers plain runs:
+        # nobody wrote the file, and this process completes its own run.
+        if not os.path.exists(self.run_file):
             self.reporter.complete_run()
+
+    @pytest.hookimpl(optionalhook=True)
+    def pytest_testnodedown(self, node, error):
+        if not self.owns_run:
+            return
+        # The controller completes the run, so it has to know what the xdist
+        # workers failed to send to leave the run open.
+        lost = getattr(node, "workeroutput", {}).get("qase_undelivered")
+        if lost:
+            self.reporter.add_undelivered_results(lost)
+
+    def _load_shared_run(self):
+        if not os.path.exists(self.run_file):
+            self.run_id = self.reporter.start_run()
+            return
+        with open(self.run_file, "r") as run_file:
+            run_id = json.loads(run_file.read())
+        if run_id is None:
+            # No run to share. A local report is already prepared by the
+            # controller; starting it again here would wipe it.
+            if not isinstance(self.reporter.reporter, QaseReport):
+                self.run_id = self.reporter.start_run()
+            return
+        self.run_id = run_id if isinstance(run_id, dict) else str(run_id)
+        self.reporter.set_run_id(self.run_id)
 
     def pytest_runtest_protocol(self, item):
         if self.owns_run or self.handles(item):
