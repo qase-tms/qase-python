@@ -1,3 +1,9 @@
+# qase-python-commons@5.1.11
+
+## What's new
+
+- The local report (`report` mode) is built by a process that did not start the run. With parallel runners such as pabot, the last process to finish builds `run.json`, but only the first process had a start time, so building the report failed with `float() argument must be a string or a real number, not 'NoneType'`. The run start time now falls back to the earliest result.
+
 # qase-python-commons@5.1.10
 
 ## What's new
