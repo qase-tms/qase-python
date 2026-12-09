@@ -171,16 +171,27 @@ class QaseReport:
 
     # Method builds final report
     def _compile_report(self):
+        results = []
+        for file in os.listdir(self.report_path + "/results"):
+            with open(self.report_path + "/results/" + file, 'r') as source:
+                results.append(self._read_object(source))
+
+        start_time = self.start_time
+        if start_time is None:
+            # Parallel runners (pabot, xdist): the process that builds the report
+            # is not always the one that started the run.
+            starts = [r["execution"]["start_time"] for r in results
+                      if r.get("execution", {}).get("start_time") is not None]
+            start_time = min(starts) if starts else self.end_time
+
         run = Run(
             title="Test run",
-            start_time=float(self.start_time),
+            start_time=float(start_time),
             end_time=float(self.end_time),
             environment=self.environment
         )
-        for file in os.listdir(self.report_path + "/results"):
-            with open(self.report_path + "/results/" + file, 'r') as source:
-                result = self._read_object(source)
-                run.add_result(result)
+        for result in results:
+            run.add_result(result)
 
         run.add_host_data(get_host_info(None, None))
 
