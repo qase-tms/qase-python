@@ -1,0 +1,32 @@
+qase-tavern/tests/test_shared_run.py
+  s_ebf8e640d620c0::t_66c2a4614221f0 5,186-198,200-206
+  s_ebf8e640d620c0::t_5f37c4197a3c32 117-164,168-185
+  s_ebf8e640d620c0::t_71bfb57e68ee90 165-167,199
+qase-tavern/src/qase/tavern/plugin.py
+  s_ebf8e640d620c0::t_7da28948d0ea66 2,8,14-20,24-25,48-50,52-57,60-72,75-98
+  s_ebf8e640d620c0::t_b22b9491e1ca40 99
+qase-pytest/src/qase/pytest/plugin.py
+  s_ebf8e640d620c0::t_bf07c62a531012 15,128-133,142-144,149-156,401-406
+qase-pytest/tests/tests_qase_pytest/test_plugin.py
+  s_ebf8e640d620c0::t_bf07c62a531012 536-607
+qase-pytest/pyproject.toml
+  s_ebf8e640d620c0::t_bf07c62a531012 50
+qase-pytest/tests/tests_qase_pytest/integration/test_xdist_report.py
+  s_ebf8e640d620c0::t_4a07063abc9162 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "74aa28cfb48b128f1572bb8a95f46d82933efa1a",
+  "prompts": {},
+  "sessions": {
+    "s_ebf8e640d620c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebe82a2b-9a64-403e-9074-01193f052254",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
