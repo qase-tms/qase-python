@@ -1,3 +1,9 @@
+# qase-tavern 4.0.3
+
+## Bug fixes
+
+- Without qase-pytest, a pytest-xdist run reports into one run. Every worker used to start its own run. Results a worker failed to send keep that run open, and in `report` mode workers no longer wipe the local report.
+
 # qase-tavern 4.0.2
 
 ## Bug fixes

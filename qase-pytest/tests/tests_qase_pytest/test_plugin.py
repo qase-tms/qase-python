@@ -533,6 +533,78 @@ class TestXdistRunIdRoundtrip:
         plugin.reporter.set_run_id.assert_called_once_with("1553")
 
 
+class TestXdistSharedRunWithoutRun:
+    """Report mode has no run to share; the workers must not prepare the report again."""
+
+    @pytest.fixture
+    def isolated_lock_file(self, tmp_path, monkeypatch):
+        lock_path = tmp_path / "src.run"
+        monkeypatch.setattr(QasePytestPlugin, "meta_run_file", str(lock_path))
+        monkeypatch.chdir(tmp_path)
+        return lock_path
+
+    def test_controller_writes_the_file_without_a_run(self, isolated_lock_file):
+        plugin = make_plugin()
+        plugin.reporter.start_run.return_value = None
+
+        with patch("qase.pytest.plugin.is_xdist_controller", return_value=True):
+            plugin.pytest_sessionstart(session=MagicMock())
+
+        assert json.loads(isolated_lock_file.read_text()) is None
+
+    def test_worker_does_not_restart_a_local_report(self, isolated_lock_file):
+        from qase.commons.reporters import QaseReport
+        isolated_lock_file.write_text("null")
+        plugin = make_plugin()
+        plugin.reporter.reporter = MagicMock(spec=QaseReport)
+
+        plugin.load_run_from_lock()
+
+        plugin.reporter.start_run.assert_not_called()
+        plugin.reporter.set_run_id.assert_not_called()
+
+    def test_worker_starts_its_own_run_when_the_controller_has_none(self, isolated_lock_file):
+        isolated_lock_file.write_text("null")
+        plugin = make_plugin()
+
+        plugin.load_run_from_lock()
+
+        plugin.reporter.start_run.assert_called_once()
+
+
+class TestXdistUndeliveredResults:
+    """The controller completes the run, so it has to learn what the workers lost."""
+
+    def test_worker_reports_what_it_could_not_send(self):
+        plugin = make_plugin()
+        plugin.reporter.undelivered_results.return_value = {"A": 2}
+        session = MagicMock()
+        session.config.workeroutput = {}
+
+        with patch("qase.pytest.plugin.is_xdist_controller", return_value=False):
+            plugin.pytest_sessionfinish(session=session, exitstatus=0)
+
+        assert session.config.workeroutput["qase_undelivered"] == {"A": 2}
+
+    def test_controller_counts_what_a_worker_lost(self):
+        plugin = make_plugin()
+        node = MagicMock()
+        node.workeroutput = {"qase_undelivered": 3}
+
+        plugin.pytest_testnodedown(node=node, error=None)
+
+        plugin.reporter.add_undelivered_results.assert_called_once_with(3)
+
+    def test_controller_ignores_a_worker_without_losses(self):
+        plugin = make_plugin()
+        node = MagicMock()
+        node.workeroutput = {"qase_undelivered": 0}
+
+        plugin.pytest_testnodedown(node=node, error=None)
+
+        plugin.reporter.add_undelivered_results.assert_not_called()
+
+
 class TestSetTags:
     """Test _set_tags instance method."""
 

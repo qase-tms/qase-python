@@ -12,6 +12,7 @@ from qase.commons.models.attachment import Attachment
 from qase.commons.models.runtime import Runtime
 
 from qase.commons import QaseUtils
+from qase.commons.reporters import QaseReport
 
 from filelock import FileLock
 from itertools import chain, islice
@@ -124,11 +125,12 @@ class QasePytestPlugin:
         if is_xdist_controller(session):
             self.run_id = self.reporter.start_run()
             with FileLock("qase.lock"):
-                if self.run_id:
-                    with open(self.meta_run_file, "w") as lock_file:
-                        # JSON keeps the dict shape used by testops_multi mode
-                        # intact across the xdist controller -> worker boundary.
-                        lock_file.write(json.dumps(self.run_id))
+                with open(self.meta_run_file, "w") as lock_file:
+                    # JSON keeps the dict shape used by testops_multi mode
+                    # intact across the xdist controller -> worker boundary.
+                    # Written without a run too: in report mode a worker that
+                    # finds no file starts its own run, which wipes the report.
+                    lock_file.write(json.dumps(self.run_id))
         else:
             self.load_run_from_lock()
 
@@ -137,9 +139,20 @@ class QasePytestPlugin:
             QasePytestPlugin.drop_run_id()
         else:
             self.reporter.complete_worker()
+            workeroutput = getattr(session.config, "workeroutput", None)
+            if workeroutput is not None:
+                workeroutput["qase_undelivered"] = self.reporter.undelivered_results()
 
         if not os.path.exists(QasePytestPlugin.meta_run_file):
             self.reporter.complete_run()
+
+    @pytest.hookimpl(optionalhook=True)
+    def pytest_testnodedown(self, node, error):
+        # The controller completes the run, so it has to know what the xdist
+        # workers failed to send to leave the run open, as a single process does.
+        lost = getattr(node, "workeroutput", {}).get("qase_undelivered")
+        if lost:
+            self.reporter.add_undelivered_results(lost)
 
     @pytest.hookimpl(hookwrapper=True)
     def pytest_runtest_protocol(self, item):
@@ -385,6 +398,12 @@ class QasePytestPlugin:
                 parsed = json.loads(raw)
             except json.JSONDecodeError:
                 parsed = raw
+            if parsed is None:
+                # No run to share. A local report is already prepared by the
+                # controller; starting it again here would wipe it.
+                if not isinstance(self.reporter.reporter, QaseReport):
+                    self.run_id = self.reporter.start_run()
+                return
             if isinstance(parsed, dict):
                 self.run_id = parsed
             else:
