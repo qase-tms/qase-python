@@ -1,0 +1,25 @@
+qase-behave/changelog.md
+  s_ebf8e640d620c0::t_e97f263c823219 1-6
+qase-behave/pyproject.toml
+  s_ebf8e640d620c0::t_82c66868e6a5d0 7
+qase-pytest/changelog.md
+  s_ebf8e640d620c0::t_7a59d4a1815fec 1-6
+qase-pytest/pyproject.toml
+  s_ebf8e640d620c0::t_9fba8d8f03dbb1 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e1456cec9e3a73c0866084382ac603486ef90204",
+  "prompts": {},
+  "sessions": {
+    "s_ebf8e640d620c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebe82a2b-9a64-403e-9074-01193f052254",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
