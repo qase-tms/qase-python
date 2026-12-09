@@ -522,3 +522,59 @@ def test_plain_passes():
     # keeps its function name.
     assert "BDD path" in titles
     assert "test_plain_passes" in titles
+
+
+def test_test_plan_keeps_the_scenarios_it_lists(pytester):
+    # The plan is loaded only in testops mode; stand in for the loaded plan.
+    pytester.makeconftest("""
+from qase.commons.reporters.core import QaseCoreReporter
+
+QaseCoreReporter.get_execution_plan = lambda self: [1, 3]
+""")
+    _write_config(pytester)
+    _write_feature(
+        pytester,
+        "plan.feature",
+        """
+Feature: Plan
+  @qase.id=1
+  Scenario: In the plan
+    Given a step
+
+  @qase.id=2
+  Scenario: Not in the plan
+    Given a step
+
+  Scenario: Without an id
+    Given a step
+""",
+    )
+    pytester.makepyfile(
+        test_plan="""
+from pytest_bdd import scenarios, given
+from qase.pytest import qase
+
+scenarios("features/plan.feature")
+
+
+@given("a step")
+def a_step():
+    pass
+
+
+@qase.id(3)
+def test_regular_in_the_plan():
+    pass
+
+
+@qase.id(4)
+def test_regular_not_in_the_plan():
+    pass
+"""
+    )
+
+    result = pytester.runpytest_subprocess("-v")
+
+    result.assert_outcomes(passed=2)
+    titles = sorted(r["title"] for r in _read_results(pytester))
+    assert titles == ["In the plan", "test_regular_in_the_plan"]

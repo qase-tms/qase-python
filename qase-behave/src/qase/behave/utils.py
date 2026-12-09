@@ -25,7 +25,7 @@ def filter_scenarios(case_ids: List[int], scenarios: List[Scenario]) -> List[Sce
 
     executed_scenarios = []
     for scenario in scenarios:
-        tags = __parse_tags(scenario.tags)
+        tags = __scenario_tags(scenario)
         if TESTOPS_ID in tags:
             if any(qase_id in case_ids for qase_id in tags[TESTOPS_ID]):
                 executed_scenarios.append(scenario)
@@ -34,7 +34,7 @@ def filter_scenarios(case_ids: List[int], scenarios: List[Scenario]) -> List[Sce
 
 
 def parse_scenario(scenario: Scenario, logger=None) -> Result:
-    tags = __parse_tags(scenario.tags, logger)
+    tags = __scenario_tags(scenario, logger)
 
     result = Result(scenario.name, scenario.name)
 
@@ -83,6 +83,33 @@ def __parse_parameters(scenario):
     row = scenario._row
 
     return {name: value for name, value in zip(row.headings, row.cells)} if row else {}
+
+
+def __scenario_tags(scenario, logger=None) -> dict:
+    """Qase tags of a scenario, including the ones set on its Feature and Rule."""
+    own = list(scenario.tags)
+    inherited = []
+    parent = getattr(scenario, "parent", None)
+    while parent is not None and isinstance(getattr(parent, "tags", None), list):
+        # A scenario generated from an outline already carries the outline's tags.
+        if type(parent).__name__ != "ScenarioOutline":
+            inherited = [tag for tag in parent.tags if tag not in own] + inherited
+        parent = getattr(parent, "parent", None)
+
+    merged = __parse_tags(inherited, logger)
+    own_meta = __parse_tags(own, logger)
+    if TESTOPS_ID in own_meta or TESTOPS_PROJECT_ID in own_meta:
+        # IDs on the scenario replace the ones inherited from the Feature.
+        merged.pop(TESTOPS_ID, None)
+        merged.pop(TESTOPS_PROJECT_ID, None)
+    for key, value in own_meta.items():
+        if key == TAGS:
+            merged[TAGS] = merged.get(TAGS, []) + value
+        elif key == FIELDS:
+            merged[FIELDS] = {**merged.get(FIELDS, {}), **value}
+        else:
+            merged[key] = value
+    return merged
 
 
 def __parse_tags(tags, logger=None) -> dict:
