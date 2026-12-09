@@ -33,6 +33,7 @@ testing = [
     "pytest",
     "pytest-cov",
     "robotframework>=5.0",
+    "robotframework-pabot",
 ]
 
 [tool.tox]

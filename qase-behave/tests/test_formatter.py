@@ -652,3 +652,39 @@ class TestSkippedScenario:
 
     def test_failed_scenario_is_not_overwritten(self):
         assert self._finalize("skipped", status="failed").execution.status == "failed"
+
+
+class TestBehaveXSharedRunId:
+    """Workers pass the run id through a file; multi-project mode needs a dict of ids."""
+
+    def _start_worker(self, tmp_path, run_ids):
+        config = MagicMock()
+        config.userdata = {"worker_id": "0"}
+        reporter = MagicMock()
+        reporter.start_run.return_value = run_ids
+        with patch('qase.behave.formatter.QaseCoreReporter', return_value=reporter), \
+                patch.object(QaseFormatter, '_run_id_file', str(tmp_path / "run_id")), \
+                patch.object(QaseFormatter, '_lock_file', str(tmp_path / "run.lock")), \
+                patch('qase.behave.formatter.ConfigManager'):
+            QaseFormatter(MagicMock(), config)
+        return reporter
+
+    def test_second_worker_gets_the_run_id_of_each_project(self, tmp_path):
+        self._start_worker(tmp_path, {"A": 1, "B": 2})
+        second = self._start_worker(tmp_path, None)
+
+        second.start_run.assert_not_called()
+        second.set_run_id.assert_called_once_with({"A": 1, "B": 2})
+
+    def test_second_worker_gets_a_single_project_run_id_as_string(self, tmp_path):
+        self._start_worker(tmp_path, 7)
+        second = self._start_worker(tmp_path, None)
+
+        second.set_run_id.assert_called_once_with("7")
+
+    def test_no_run_id_is_not_passed_on(self, tmp_path):
+        self._start_worker(tmp_path, None)
+        second = self._start_worker(tmp_path, None)
+
+        second.start_run.assert_not_called()
+        second.set_run_id.assert_not_called()
