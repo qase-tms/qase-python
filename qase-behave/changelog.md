@@ -1,3 +1,9 @@
+# qase-behave 4.0.3
+
+## Bug fixes
+
+- `@qase.*` tags on a Feature or a Rule apply to its scenarios, as the docs show. They used to be ignored. `@qase.tags` values accumulate, `@qase.fields` merge, and the scenario's own `@qase.id`, `@qase.project_id`, `@qase.suite` and fields take precedence. Test plan selection uses Feature-level IDs too.
+
 # qase-behave 4.0.2
 
 ## Bug fixes
