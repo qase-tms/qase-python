@@ -1,3 +1,9 @@
+# qase-behave 4.0.2
+
+## Bug fixes
+
+- BehaveX workers in `testops_multi` mode read the run of each project created by the first worker. The run ids were passed as a string the other workers could not read.
+
 # qase-behave 4.0.1
 
 ## Bug fixes
