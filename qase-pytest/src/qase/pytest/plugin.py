@@ -14,6 +14,8 @@ from qase.commons.models.runtime import Runtime
 from qase.commons import QaseUtils
 from qase.commons.reporters import QaseReport
 
+from .bdd import parse_scenario_tags
+
 from filelock import FileLock
 from itertools import chain, islice
 
@@ -112,6 +114,11 @@ class QasePytestPlugin:
                 elif item.get_closest_marker('qase_id'):
                     ids = QasePytestPlugin.get_qase_ids(item)
                     if any(id in self.execution_plan for id in ids):
+                        new_items.append(item)
+                else:
+                    # pytest-bdd turns the `@qase.id=1` tag into a marker named after it.
+                    ids = parse_scenario_tags(m.name for m in item.iter_markers())["testops_ids"]
+                    if ids and any(id in self.execution_plan for id in ids):
                         new_items.append(item)
 
             items[:] = new_items

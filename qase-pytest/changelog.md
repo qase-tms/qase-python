@@ -1,3 +1,9 @@
+# qase-pytest 9.0.5
+
+## Bug fixes
+
+- Test plan selection (`testops.plan.id`) keeps pytest-bdd scenarios whose `@qase.id=` is in the plan. Every pytest-bdd scenario used to be dropped, because only the `@qase.id()` decorator was read.
+
 # qase-pytest 9.0.4
 
 ## Bug fixes
