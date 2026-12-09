@@ -1,3 +1,4 @@
+import json
 import logging
 import pathlib
 import re
@@ -56,6 +57,13 @@ def get_last_level_flag():
     return BuiltIn().get_variable_value('${PABOTISLASTEXECUTIONINPOOL}', None)
 
 
+def get_output_dir():
+    try:
+        return BuiltIn().get_variable_value('${OUTPUT DIR}', None)
+    except Exception:
+        return None
+
+
 class Listener:
     ROBOT_LISTENER_API_VERSION = 3
 
@@ -72,6 +80,7 @@ class Listener:
         self.tests = {}
         self.pabot_index = None
         self.last_level_flag = None
+        self.run_file = Listener.meta_run_file
         self.in_test = False
 
         # Use centralized logger from config
@@ -87,13 +96,14 @@ class Listener:
         self.pabot_index = get_pool_id()
         self.last_level_flag = get_last_level_flag()
         if self.pabot_index is not None:
+            self.run_file = self.__shared_run_file()
             try:
                 if int(self.pabot_index) == 0:
                     test_run_id = self.reporter.start_run()
-                    with FileLock("qase.lock"):
-                        if test_run_id:
-                            with open(self.meta_run_file, "w") as lock_file:
-                                lock_file.write(str(test_run_id))
+                    with self.__run_file_lock():
+                        # Written even without a run (report mode, failed start) so the
+                        # other processes stop waiting.
+                        self.__write_run_state({"run_id": test_run_id, "done": False})
                 else:
                     self.__wait_for_run_from_lock()
             except RuntimeError:
@@ -226,15 +236,27 @@ class Listener:
         return status
 
     def close(self):
-        if self.last_level_flag is not None:
-            if int(self.last_level_flag) == 1:
-                Listener.drop_run_id()
-            else:
-                self.reporter.complete_worker()
-
-        if not Listener.meta_run_file.exists():
+        if self.pabot_index is None:
             self.logger.log_info("complete run executing")
             self.reporter.complete_run()
+            return
+
+        # pabot marks the last item it hands out, not the last one to finish, so
+        # processes that finish after it complete again: the local report is
+        # rebuilt with their results. One at a time, so the last report has all.
+        with self.__run_file_lock():
+            state = self.__read_run_state()
+            if self.last_level_flag is not None and int(self.last_level_flag) == 1:
+                if state is not None:
+                    state["done"] = True
+                    self.__write_run_state(state)
+                complete = True
+            else:
+                self.reporter.complete_worker()
+                complete = state is None or state.get("done", False)
+            if complete:
+                self.logger.log_info("complete run executing")
+                self.reporter.complete_run()
 
     def __extract_tests_with_suites(self, suite, parent_suites=None):
         if parent_suites is None:
@@ -654,9 +676,41 @@ class Listener:
         else:
             step.execution.set_status("passed")
 
+    def __shared_run_file(self) -> pathlib.Path:
+        # pabot empties <outputdir>/pabot_results at the start of every run, so a
+        # file there never belongs to an earlier run and does not have to be removed.
+        output_dir = get_output_dir()
+        if output_dir:
+            for parent in pathlib.Path(output_dir).resolve().parents:
+                if parent.name == "pabot_results":
+                    return parent / "qase.run"
+        return Listener.meta_run_file
+
+    def __run_file_lock(self) -> FileLock:
+        return FileLock(f"{self.run_file}.lock")
+
+    def __write_run_state(self, state: dict):
+        with open(self.run_file, "w") as run_file:
+            # JSON keeps the dict of run ids used by testops_multi mode.
+            run_file.write(json.dumps(state))
+
+    def __read_run_state(self):
+        if not self.run_file.exists():
+            return None
+        with open(self.run_file, "r") as run_file:
+            raw = run_file.read().strip()
+        try:
+            state = json.loads(raw)
+        except ValueError:
+            state = raw
+        if isinstance(state, dict) and "run_id" in state:
+            return state
+        # A bare run id, as written by 7.0.2 and earlier.
+        return {"run_id": state, "done": False}
+
     def __wait_for_run_from_lock(self):
         deadline = time.monotonic() + self.pabot_run_id_timeout
-        while not Listener.meta_run_file.exists():
+        while not self.run_file.exists():
             if time.monotonic() >= deadline:
                 self.logger.log_error(
                     f"No test run ID from the first pabot process after {self.pabot_run_id_timeout}s; "
@@ -666,15 +720,14 @@ class Listener:
         self.__load_run_from_lock()
 
     def __load_run_from_lock(self):
-        if Listener.meta_run_file.exists():
-            with open(Listener.meta_run_file, "r") as lock_file:
-                try:
-                    test_run_id = str(lock_file.read())
-                    self.reporter.set_run_id(test_run_id)
-                except ValueError:
-                    pass
+        state = self.__read_run_state()
+        test_run_id = state["run_id"] if state else None
+        if test_run_id is None:
+            return
+        if not isinstance(test_run_id, dict):
+            test_run_id = str(test_run_id)
+        try:
+            self.reporter.set_run_id(test_run_id)
+        except ValueError:
+            pass
 
-    @staticmethod
-    def drop_run_id():
-        if Listener.meta_run_file.exists():
-            Listener.meta_run_file.unlink()

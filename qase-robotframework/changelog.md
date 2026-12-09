@@ -1,3 +1,11 @@
+# qase-robotframework 7.0.3
+
+## Bug fixes
+
+- pabot in `testops_multi` mode: every process reports into the run of each project. The first process passed the run ids to the others in a format they could not read, so only its own results were reported and the others logged `set_run_id() missing 1 required positional argument`.
+- pabot in `report` mode no longer waits 300 s per process, and `run.json` holds the results of every process. The first process wrote no run file, so the others waited for it, and the report was built before they finished.
+- A pabot process that starts after the last one handed out has finished no longer waits 300 s and drops its results. The run file was removed when that last process finished, so a later process never found it. The run file now lives in `<outputdir>/pabot_results/qase.run`, which pabot clears at the start of every run, and is not removed during the run.
+
 # qase-robotframework 7.0.2
 
 ## Bug fixes

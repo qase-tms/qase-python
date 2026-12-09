@@ -71,6 +71,29 @@ class TestPabotWait:
 
         listener.reporter.set_run_id.assert_called_once_with("42")
 
+    def _share_run(self, tmp_path, monkeypatch, run_ids):
+        monkeypatch.setattr(Listener, "meta_run_file", tmp_path / "src.run")
+        monkeypatch.setattr(Listener, "pabot_run_id_timeout", 0.05)
+        monkeypatch.setattr(Listener, "pabot_poll_interval", 0.01)
+        monkeypatch.chdir(tmp_path)
+        first = _listener()
+        first.reporter.start_run.return_value = run_ids
+        _start_suite(first, _suite("Tests"), pool_id="0")
+        second = _listener()
+        _start_suite(second, _suite("Tests"), pool_id="1")
+        return second
+
+    def test_other_processes_get_the_run_id_of_each_project(self, tmp_path, monkeypatch):
+        second = self._share_run(tmp_path, monkeypatch, {"A": 1, "B": 2})
+
+        second.reporter.set_run_id.assert_called_once_with({"A": 1, "B": 2})
+
+    def test_other_processes_do_not_wait_when_there_is_no_run(self, tmp_path, monkeypatch):
+        second = self._share_run(tmp_path, monkeypatch, None)
+
+        second.logger.log_error.assert_not_called()
+        second.reporter.set_run_id.assert_not_called()
+
 
 class TestUserKeywordOutsideTest:
 
@@ -123,3 +146,27 @@ class TestRobotRunInReportMode:
             for p in results_dir.iterdir()
         )
         assert suites == [["Tests", "A", "One"], ["Tests", "B", "One"]]
+
+
+class TestPabotRunInReportMode:
+
+    def test_every_process_result_is_in_the_report_without_waiting(self, tmp_path):
+        tests = tmp_path / "tests"
+        tests.mkdir()
+        # More instant suites than processes: the item pabot hands out last can
+        # finish before an earlier one has even started.
+        suites = ("a", "b", "c", "d", "e", "f")
+        for suite in suites:
+            (tests / f"{suite}.robot").write_text(ROBOT_TEST.format(suite=suite))
+        env = {**os.environ, "QASE_MODE": "report"}
+
+        subprocess.run(
+            [sys.executable, "-m", "pabot.pabot", "--processes", "3",
+             "--listener", "qase.robotframework.Listener", "--outputdir", "out", "tests"],
+            cwd=tmp_path, env=env, check=True, capture_output=True,
+            # The other processes used to wait 300 s for a run file that report mode never wrote.
+            timeout=120,
+        )
+
+        run = json.loads((tmp_path / "build" / "qase-report" / "run.json").read_text())
+        assert len(run["results"]) == len(suites)

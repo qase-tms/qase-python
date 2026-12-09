@@ -1,3 +1,4 @@
+import json
 import os
 
 from behave.formatter.base import Formatter
@@ -48,13 +49,12 @@ class QaseFormatter(Formatter):
 
         with FileLock(self._lock_file):
             if os.path.exists(self._run_id_file):
-                with open(self._run_id_file, "r") as f:
-                    run_id = f.read().strip()
-                self.reporter.set_run_id(run_id)
+                self._load_shared_run_id()
             else:
                 run_id = self.reporter.start_run()
                 with open(self._run_id_file, "w") as f:
-                    f.write(str(run_id))
+                    # JSON keeps the dict of run ids used by testops_multi mode.
+                    f.write(json.dumps(run_id))
 
         self.__already_started = True
 
@@ -168,9 +168,7 @@ class QaseFormatter(Formatter):
 
         # Check if workers already sent results (lock file exists)
         if os.path.exists(self._run_id_file):
-            with open(self._run_id_file, "r") as f:
-                run_id = f.read().strip()
-            self.reporter.set_run_id(run_id)
+            self._load_shared_run_id()
             self.reporter.complete_run()
             self._cleanup_lock_files()
             return
@@ -230,6 +228,17 @@ class QaseFormatter(Formatter):
             return 0.0
         from qase.commons.utils import QaseUtils
         return QaseUtils.get_real_time() - (earliest_ms / 1000.0)
+
+    def _load_shared_run_id(self):
+        with open(self._run_id_file, "r") as f:
+            raw = f.read().strip()
+        try:
+            run_id = json.loads(raw)
+        except ValueError:
+            run_id = raw
+        if run_id is None:
+            return
+        self.reporter.set_run_id(run_id if isinstance(run_id, dict) else str(run_id))
 
     def _cleanup_lock_files(self):
         """Remove lock and run_id files."""
