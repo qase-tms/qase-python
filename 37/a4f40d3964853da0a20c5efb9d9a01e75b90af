@@ -1,0 +1,30 @@
+qase-robotframework/tests/tests_qaseio_robotframework/test_listener_lifecycle.py
+  s_ebf8e640d620c0::t_aeacea8056becf 156-159,172
+  s_ebf8e640d620c0::t_24685bfb37d489 74-96,149-155,160-171
+qase-behave/tests/test_formatter.py
+  s_ebf8e640d620c0::t_24685bfb37d489 655-690
+qase-behave/src/qase/behave/formatter.py
+  s_ebf8e640d620c0::t_24685bfb37d489 1,52,56-57,171,232-241
+  s_ebf8e640d620c0::t_85da8c18432a94 242
+qase-robotframework/src/qase/robotframework/listener.py
+  s_ebf8e640d620c0::t_057bb53bb440fb 60-66,83,99,103,105-106,239,242-258,679-710,713,723-724
+  s_ebf8e640d620c0::t_24685bfb37d489 1,104,259,725-732
+qase-robotframework/pyproject.toml
+  s_ebf8e640d620c0::t_9d264d45c305f6 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "37a4f40d3964853da0a20c5efb9d9a01e75b90af",
+  "prompts": {},
+  "sessions": {
+    "s_ebf8e640d620c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebe82a2b-9a64-403e-9074-01193f052254",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
