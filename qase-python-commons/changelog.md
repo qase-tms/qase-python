@@ -1,3 +1,9 @@
+# qase-python-commons@5.1.12
+
+## What's new
+
+- `QaseCoreReporter.undelivered_results()` and `QaseCoreReporter.add_undelivered_results()` let a parallel runner pass the number of results its workers failed to send to the process that completes the run. That run is then left open, as it is when a single process fails to send results, and in `testops_multi` mode only the affected project's run is left open. The fallback reporter is not run for these results, because the workers hold them, and a warning says so.
+
 # qase-python-commons@5.1.11
 
 ## What's new

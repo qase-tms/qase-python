@@ -61,6 +61,7 @@ class QaseCoreReporter:
         self._execution_plan = None
         self.profilers = []
         self.overhead = 0
+        self._worker_losses = False
 
         self.status_mapping = self._build_status_mapping(self.config.status_mapping)
         if not self.status_mapping.is_empty():
@@ -202,6 +203,11 @@ class QaseCoreReporter:
                 self.logger.log(e, 'error')
 
             if self._can_fallback() and self._has_undelivered_results():
+                if self._worker_losses:
+                    # The results are held by the worker processes, not by this one.
+                    self.logger.log('Results not delivered by worker processes are not saved by '
+                                    'the fallback reporter', 'warning')
+                    return
                 self.logger.log('Some results were not delivered, saving all results with the fallback reporter',
                                 'info')
                 self._run_fallback()
@@ -294,6 +300,27 @@ class QaseCoreReporter:
                 self.logger.log('Failed to complete worker', 'info')
                 self.logger.log(e, 'error')
                 self._run_fallback()
+
+    def undelivered_results(self) -> Union[int, Dict[str, int]]:
+        """Results this process failed to send: a count, or counts per project in testops_multi mode."""
+        lost = getattr(self.reporter, 'lost_results', 0)
+        if isinstance(lost, dict):
+            return {project: count for project, count in lost.items() if count}
+        return lost if isinstance(lost, int) else 0
+
+    def add_undelivered_results(self, lost: Union[int, Dict[str, int]]) -> None:
+        """Count results that worker processes failed to send, so the run is not completed."""
+        if not lost or self.reporter is None:
+            return
+        current = getattr(self.reporter, 'lost_results', None)
+        if isinstance(current, dict) and isinstance(lost, dict):
+            for project, count in lost.items():
+                current[project] = current.get(project, 0) + count
+        elif isinstance(current, int) and isinstance(lost, int):
+            self.reporter.lost_results = current + lost
+        else:
+            return
+        self._worker_losses = True
 
     def get_execution_plan(self) -> Union[None, List[int]]:
         return self._execution_plan
