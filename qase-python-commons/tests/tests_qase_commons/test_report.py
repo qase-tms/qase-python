@@ -1,3 +1,4 @@
+import json
 from unittest.mock import MagicMock, patch
 from qase.commons.reporters import QaseReport
 from qase.commons.config import ConfigManager
@@ -67,3 +68,27 @@ def test_QaseReport_store_object(mock_open):
     mock_object.to_json.return_value = '{"key": "value"}'
     report._store_object(mock_object, "/path", "filename")
     mock_open.assert_called_with("/path/filename.json", "w", encoding="utf-8")
+
+
+def _write_result(results_dir, name, start, end):
+    (results_dir / f"{name}.json").write_text(
+        '{"id": "%s", "title": "%s", "execution": {"start_time": %s, "end_time": %s, '
+        '"status": "passed", "duration": 1, "thread": "main"}}' % (name, name, start, end))
+
+
+def test_a_process_that_did_not_start_the_run_still_compiles_the_report(tmp_path):
+    # pabot and other parallel runners: one process starts the run, another one
+    # may be the last to finish and has to build run.json from every result.
+    config = ConfigManager()
+    config.config.report.connection.path = str(tmp_path)
+    config.config.report.connection.format = Format.json
+    (tmp_path / "results").mkdir()
+    _write_result(tmp_path / "results", "a", 100.0, 101.0)
+    _write_result(tmp_path / "results", "b", 90.0, 95.0)
+
+    with patch('qase.commons.reporters.report.get_host_info', return_value={}):
+        QaseReport(config.config, Logger()).complete_run()
+
+    run = json.loads((tmp_path / "run.json").read_text())
+    assert len(run["results"]) == 2
+    assert run["execution"]["start_time"] == 90.0
