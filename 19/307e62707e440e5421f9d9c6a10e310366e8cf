@@ -1,0 +1,23 @@
+qase-python-commons/src/qase/commons/reporters/core.py
+  s_ebf8e640d620c0::t_f6248075412502 64,206-210,304-323
+  s_ebf8e640d620c0::t_af759fe441534c 324
+qase-python-commons/tests/tests_qase_commons/test_worker_undelivered.py
+  s_ebf8e640d620c0::t_dde3e17eb46251 54
+  s_ebf8e640d620c0::t_f2b11bee9b258e 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "19307e62707e440e5421f9d9c6a10e310366e8cf",
+  "prompts": {},
+  "sessions": {
+    "s_ebf8e640d620c0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebe82a2b-9a64-403e-9074-01193f052254",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
