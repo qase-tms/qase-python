@@ -40,7 +40,7 @@ In the latest version of the `qase-pytest` reporter, we have updated the way con
 Also, we have changed the names of ENV variables and CLI options. You can find the list of all available options in the [configuration](../README.md#configuration) section.
 
 ### New context decorators
-We have added new context decorators for fields to make them more flexible and reduce the amount of manual work. Instead of using `@qase.priority()`, `@qase.severity()`, `@qase.layer()` decorators, you can use `@qase.field("priority", "high")`, `@qase.field("severity", "critical")`, `@qase.field("layer", "unit")` decorators. Also, you can use `@qase.field("custom_field", "value")` to add custom fields to your test case.
+We have added new context decorators for fields to make them more flexible and reduce the amount of manual work. Instead of using `@qase.priority()`, `@qase.severity()`, `@qase.layer()` decorators, you can use one `@qase.fields()` decorator that takes `(name, value)` tuples: `@qase.fields(("priority", "high"), ("severity", "critical"), ("layer", "unit"))`. Custom fields use the same form: `@qase.fields(("custom_field", "value"))`.
 
 Old decorators will be removed in the next major release.
 

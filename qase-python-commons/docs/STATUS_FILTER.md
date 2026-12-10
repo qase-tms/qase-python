@@ -96,7 +96,7 @@ Or simply omit the `statusFilter` field to disable filtering.
 
 - **Filtering Logic**: Results with statuses listed in `statusFilter` are excluded from sending
 - **Batch Processing**: Filtering is applied when results are sent in batches
-- **Logging**: Filtered results are logged at debug level, and the count of filtered results is logged at info level
+- **Logging**: Filtered results and the count of filtered results are logged at debug level
 - **Performance**: Filtering occurs before sending, so no network requests are made for filtered results
 
 ## Use Cases
@@ -143,12 +143,12 @@ Status filtering is supported across all Qase Python frameworks:
 
 - **qase-pytest**: Via config file, environment variables, and CLI options
 - **qase-behave**: Via config file, environment variables, and behave userdata
-- **qase-robotframework**: Via config file and environment variables
+- **qase-robotframework**: Via config file, environment variables, and `--variable QASE_*` options
 - **qase-tavern**: Via config file, environment variables, and CLI options
 
 ## Notes
 
 - Filtering is applied at the result level, not at the step level
-- Results with `None` status are not filtered (they are always sent)
+- When a filter is set, results without a status are also excluded
 - The filter is case-sensitive and must match the exact status strings
 - Empty or invalid filter configurations are treated as no filtering

@@ -103,7 +103,9 @@ When sent to Qase TestOps, HTTP requests appear as test steps with:
 
 ## Automatic Integration
 
-The network profiler works automatically once enabled in the configuration. No additional code changes are required — it intercepts HTTP operations transparently using monkey patching.
+In qase-pytest, the network profiler works automatically once enabled in the configuration. No additional code changes are required — it intercepts HTTP operations transparently using monkey patching.
+
+qase-behave, qase-robotframework and qase-tavern do not start profilers, so the `profilers` setting has no effect there.
 
 ## Notes
 

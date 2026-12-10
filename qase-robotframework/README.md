@@ -180,9 +180,9 @@ Work In Progress
 | Robot Framework Result | Qase Status |
 |------------------------|-------------|
 | PASS | `passed` |
-| FAIL (AssertionError) | `failed` |
-| FAIL (other exception) | `invalid` |
-| SKIP | `skipped` |
+| FAIL | `failed` |
+| FAIL in the test's `[Setup]`, or in `[Teardown]` when the test body passed | `invalid` |
+| SKIP, NOT RUN | `skipped` |
 
 > For detailed usage examples, see the [Usage Guide](docs/usage.md).
 
@@ -219,6 +219,8 @@ robot --listener qase.robotframework.Listener \
 ```sh
 pabot --listener qase.robotframework.Listener tests/
 ```
+
+All pabot processes report to one test run. See [Parallel Execution with Pabot](docs/usage.md#parallel-execution-with-pabot) for details and limitations.
 
 ## Requirements
 

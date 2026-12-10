@@ -69,16 +69,16 @@ def test_checkout_flow(browser):
 
 ### Dynamic Step Names
 
-Include parameters in step names for better traceability:
+The `@qase.step()` decorator does not substitute function arguments into the title: `"{username}"` is reported as is. To include values in a step name, build the title with an f-string and use the context manager:
 
 ```python
 from qase.pytest import qase
 
-@qase.step("Login as '{username}'")
 def login_as(browser, username, password):
-    browser.fill("#username", username)
-    browser.fill("#password", password)
-    browser.click("#login")
+    with qase.step(f"Login as '{username}'"):
+        browser.fill("#username", username)
+        browser.fill("#password", password)
+        browser.click("#login")
 
 def test_user_roles(browser):
     login_as(browser, "admin", "admin123")  # Step: "Login as 'admin'"
@@ -182,14 +182,14 @@ Steps automatically inherit status from execution:
 | Execution | Step Status |
 |-----------|-------------|
 | Completes normally | Passed |
-| Raises AssertionError | Failed |
-| Raises other exception | Invalid |
+| Raises any exception, including `pytest.fail()` | Failed |
+| Calls `pytest.skip()` | Skipped |
 
 ### Step Failure Behavior
 
 When a step fails:
 1. The step is marked as failed
-2. The error message is captured
+2. The exception propagates; the error message and stacktrace are attached to the test result, not to the step
 3. Subsequent steps in the same test may still execute (depending on test structure)
 4. The overall test is marked as failed
 
@@ -252,9 +252,9 @@ def check(browser):
 
 ```python
 # Good: Include relevant context
-@qase.step("Add product '{product_name}' to cart")
 def add_to_cart(browser, product_name):
-    browser.click(f"[data-product='{product_name}'] .add-to-cart")
+    with qase.step(f"Add product '{product_name}' to cart"):
+        browser.click(f"[data-product='{product_name}'] .add-to-cart")
 
 # Better than generic:
 @qase.step("Add product")  # Which product?
@@ -304,7 +304,7 @@ class LoginPage:
     def open(self):
         self.browser.goto("/login")
 
-    @qase.step("Enter username '{username}'")
+    @qase.step("Enter username")
     def enter_username(self, username):
         self.browser.fill("#username", username)
 
@@ -408,14 +408,14 @@ with qase.step("Step 2"):  # Not nested under Step 1
 
 Steps need measurable execution time. Very fast steps may show 0ms duration. This is normal for simple operations.
 
-### Steps Not Reporting Failure Details
+### Step Not Marked as Failed
 
 Ensure the exception is raised within the step context:
 
 ```python
 # Correct: Exception within step
 with qase.step("Verify result"):
-    assert result == expected  # Failure captured in step
+    assert result == expected  # Step marked as failed
 
 # Incorrect: Exception outside step
 with qase.step("Get result"):

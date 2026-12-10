@@ -72,8 +72,9 @@ The following statuses can be used in the mapping:
 - `passed` - Test passed successfully
 - `failed` - Test failed
 - `skipped` - Test was skipped
+- `disabled` - Test was disabled
 - `blocked` - Test was blocked
-- `invalid` - Test failed due to non-assertion errors (network issues, syntax errors)
+- `invalid` - The test could not run properly: an error in setup, teardown or a hook (in behave, also an undefined step). A failure in the test body is `failed`
 
 ## Examples
 
@@ -125,7 +126,7 @@ export QASE_STATUS_MAPPING="invalid=failed,skipped=passed"
 - **Mapping Logic**: Status mapping is applied **before** status filtering
 - **Centralized Application**: Mapping is applied in the core reporter for all frameworks
 - **Logging**: Status changes are logged at debug level
-- **Validation**: Invalid mappings are ignored with warnings
+- **Validation**: An invalid rule is skipped with a warning; the valid rules still apply
 - **Case Sensitivity**: Status mapping is case-sensitive
 - **No Chaining**: Only direct mappings are applied (no chaining of mappings)
 
@@ -252,7 +253,7 @@ Status mapped for 'Test Name': invalid -> failed
 
 ### Validation
 
-The status mapping configuration is validated when the reporter is initialized. Invalid mappings will cause warnings but will not prevent the reporter from working.
+The status mapping configuration is validated when the reporter is initialized. A rule with an unknown source or target status is skipped with a warning that lists the valid statuses. The other rules are applied, and the reporter keeps working.
 
 ## Migration Guide
 
@@ -298,7 +299,7 @@ This approach is better because:
 The `StatusMapping` class provides the core functionality for status mapping:
 
 ```python
-from qase.commons.utils.status_mapping import StatusMapping
+from qase.commons.status_mapping import StatusMapping
 
 # Create from dictionary
 mapping = StatusMapping.from_dict({"invalid": "failed"})

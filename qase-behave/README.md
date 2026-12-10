@@ -11,9 +11,9 @@ Qase Behave Reporter enables seamless integration between your Behave BDD tests 
 - Link automated tests to Qase test cases by ID
 - Auto-create test cases from your feature files
 - Report test results with rich metadata (fields, attachments)
-- Automatic step reporting from Gherkin scenarios
+- Automatic step reporting from Gherkin scenarios (step keyword and text; data tables and doc strings are not reported)
 - Multi-project reporting support
-- Flexible configuration (file, environment variables)
+- Flexible configuration (file, environment variables, behave userdata)
 - **[BehaveX](https://github.com/hrcorval/behavex) parallel execution support**
 
 ## Installation
@@ -63,8 +63,9 @@ behave --format=qase.behave.formatter:QaseFormatter
 
 The reporter is configured via (in order of priority):
 
-1. **Environment variables** (`QASE_*`, highest priority)
-2. **Config file** (`qase.config.json`)
+1. **Behave userdata** (`-D qase-*=value`, highest priority)
+2. **Environment variables** (`QASE_*`)
+3. **Config file** (`qase.config.json`)
 
 ### Minimal Configuration
 
@@ -146,7 +147,7 @@ Feature: Checkout
     Then I should see order confirmation
 ```
 
-**Note:** In field values, use underscores (`_`) instead of spaces. They will be automatically converted.
+**Note:** Behave tags cannot contain spaces. The reporter replaces every underscore (`_`) in a field value with a space, so a field value cannot contain an underscore.
 
 ### Ignore Tests
 
@@ -166,8 +167,8 @@ Feature: Authentication
 | Behave Result | Qase Status |
 |---------------|-------------|
 | Passed | `passed` |
-| Failed (AssertionError) | `failed` |
-| Failed (other exception) | `invalid` |
+| Failed (any exception in a step) | `failed` |
+| Undefined step, or an error in a `before_scenario`, `after_scenario`, `before_step` or `after_step` hook | `invalid` |
 | Skipped | `skipped` |
 
 ### Attachments
@@ -202,6 +203,17 @@ export QASE_TESTOPS_PROJECT=PROJ
 export QASE_TESTOPS_API_TOKEN=your_token
 export QASE_TESTOPS_API_HOST=qase.io  # eu.qase.io for the EU cluster
 behave --format=qase.behave.formatter:QaseFormatter
+```
+
+### With Behave Userdata
+
+Userdata options override environment variables and the config file:
+
+```sh
+behave --format=qase.behave.formatter:QaseFormatter \
+    -D qase-mode=testops \
+    -D qase-testops-project=PROJ \
+    -D qase-testops-api-token=your_token
 ```
 
 ### With Custom Run Title

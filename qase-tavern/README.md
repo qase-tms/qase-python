@@ -108,6 +108,8 @@ The reporter is configured via (in order of priority):
 }
 ```
 
+`--qase-profilers` and `--qase-pytest-capture-logs` are accepted but have no effect on Tavern tests.
+
 > **Full configuration reference:** See [qase-python-commons](../qase-python-commons/README.md) for all available options including logging, status mapping, execution plans, and more.
 
 ## Usage
@@ -156,10 +158,10 @@ stages:
 
 | Tavern Result | Qase Status |
 |---------------|-------------|
-| Passed | `passed` |
-| Failed (assertion) | `failed` |
-| Failed (other) | `invalid` |
-| Skipped | `skipped` |
+| All stages pass | `passed` |
+| A stage fails (assertion or request error) | `failed` |
+| Setup or teardown error (for example, a failing fixture) | `invalid` |
+| Skipped before it runs (for example, with a `skip` mark) | `invalid` |
 
 ### Stages as Steps
 

@@ -11,14 +11,14 @@ The Qase Python logging system allows you to control how log messages are displa
 Controls whether log messages appear in the terminal/console.
 
 - **Default**: `true` (enabled)
-- **Values**: `true`, `false`, `1`, `0`, `yes`, `no`, `on`, `off`
+- **Values**: `true`, `false`, `1`, `0`, `yes`, `no`. Any other value counts as `false`. Environment variables also accept `on` and `off`, in any letter case.
 
 ### File Output
 
 Controls whether log messages are written to log files.
 
 - **Default**: `false` (disabled), `true` when `debug=true`
-- **Values**: `true`, `false`, `1`, `0`, `yes`, `no`, `on`, `off`
+- **Values**: `true`, `false`, `1`, `0`, `yes`, `no`. Any other value counts as `false`. Environment variables also accept `on` and `off`, in any letter case.
 
 ## Configuration Methods
 
@@ -64,9 +64,10 @@ pytest --qase-logging-console=false --qase-logging-file=true
 #### robotframework
 
 ```bash
-# Only environment variables supported
-QASE_LOGGING_CONSOLE=false QASE_LOGGING_FILE=true robot --listener qase.robotframework.Listener
+robot --listener qase.robotframework.Listener --variable QASE_LOGGING_CONSOLE:false --variable QASE_LOGGING_FILE:true tests/
 ```
+
+Environment variables work as well and take precedence over `--variable`.
 
 ## Configuration Priority
 
@@ -74,8 +75,10 @@ Settings are applied in this order (later overrides earlier):
 
 1. **Default values**
 2. **Configuration file** (`qase.config.json`)
-3. **Environment variables**
-4. **Command line options**
+3. **Command line options**
+4. **Environment variables**
+
+`QASE_LOGGING_CONSOLE` and `QASE_LOGGING_FILE` are read again when the logger starts, so they override command line options.
 
 ## Log Files
 

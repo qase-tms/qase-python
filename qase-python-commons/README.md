@@ -69,9 +69,11 @@ For popular frameworks, use the ready-made reporters:
 
 Qase Python reporters support three configuration methods (in order of priority):
 
-1. **CLI options** (pytest and tavern only) — highest priority
+1. **CLI options** — highest priority: `--qase-*` options in pytest and tavern, `-D qase-*` userdata in behave
 2. **Environment variables** (`QASE_*`)
 3. **Config file** (`qase.config.json`) — lowest priority
+
+In Robot Framework, `--variable QASE_*:<value>` overrides the config file, and environment variables override it.
 
 ### Reporter Modes
 
@@ -93,7 +95,7 @@ The reporter mode is set via the `mode` option:
 | Environment | `environment` | `QASE_ENVIRONMENT` | — | No |
 | Root suite | `rootSuite` | `QASE_ROOT_SUITE` | — | No |
 | Debug mode | `debug` | `QASE_DEBUG` | `False` | No |
-| Execution plan path | `executionPlan.path` | `QASE_EXECUTION_PLAN_PATH` | `./build/qase-execution-plan.json` | No |
+| Execution plan path (reserved, not used yet) | `executionPlan.path` | `QASE_EXECUTION_PLAN_PATH` | `./build/qase-execution-plan.json` | No |
 | Exclude parameters | `excludeParams` | `QASE_EXCLUDE_PARAMS` | — | No |
 | Status mapping | `statusMapping` | `QASE_STATUS_MAPPING` | — | No |
 
@@ -108,11 +110,11 @@ The reporter mode is set via the `mode` option:
 | Retry backoff base, seconds | `testops.api.retryBackoff` | `QASE_TESTOPS_API_RETRY_BACKOFF` | `2` | No |
 | Project code | `testops.project` | `QASE_TESTOPS_PROJECT` | — | Yes* |
 | Test run ID | `testops.run.id` | `QASE_TESTOPS_RUN_ID` | — | No |
-| Test run title | `testops.run.title` | `QASE_TESTOPS_RUN_TITLE` | `Automated run <date>` | No |
-| Test run description | `testops.run.description` | `QASE_TESTOPS_RUN_DESCRIPTION` | `<Framework> automated run` | No |
+| Test run title | `testops.run.title` | `QASE_TESTOPS_RUN_TITLE` | `Automated Run <date>` | No |
+| Test run description | `testops.run.description` | `QASE_TESTOPS_RUN_DESCRIPTION` | `Automated Run <date>` | No |
 | Complete test run | `testops.run.complete` | `QASE_TESTOPS_RUN_COMPLETE` | `True` | No |
 | Test run tags | `testops.run.tags` | `QASE_TESTOPS_RUN_TAGS` | `[]` | No |
-| External link | `testops.run.externalLink` | `QASE_TESTOPS_RUN_EXTERNAL_LINK` | — | No |
+| External link | `testops.run.externalLink` | `QASE_TESTOPS_RUN_EXTERNAL_LINK_TYPE`, `QASE_TESTOPS_RUN_EXTERNAL_LINK_URL` | — | No |
 | Test plan ID | `testops.plan.id` | `QASE_TESTOPS_PLAN_ID` | — | No |
 | Batch size | `testops.batch.size` | `QASE_TESTOPS_BATCH_SIZE` | `200` | No |
 | Create defects | `testops.defect` | `QASE_TESTOPS_DEFECT` | `False` | No |
@@ -134,8 +136,8 @@ The reporter mode is set via the `mode` option:
 | Test run description | `testops_multi.projects[].run.description` | — | `Automated Run <code> <date>` | No |
 | Complete test run | `testops_multi.projects[].run.complete` | — | `True` | No |
 | Test run ID | `testops_multi.projects[].run.id` | — | — | No |
-| Test run tags | `testops_multi.projects[].run.tags` | — | `[]` | No |
-| External link | `testops_multi.projects[].run.externalLink` | — | — | No |
+| Test run tags | `testops_multi.projects[].run.tags` | — | Global `testops.run.tags` | No |
+| External link | `testops_multi.projects[].run.externalLink` | — | Global `testops.run.externalLink` | No |
 | Test plan ID | `testops_multi.projects[].plan.id` | — | — | No |
 | Environment | `testops_multi.projects[].environment` | — | Global | No |
 
@@ -145,7 +147,7 @@ The reporter mode is set via the `mode` option:
 
 | Framework | Syntax |
 |-----------|--------|
-| Pytest | `@qase.project_id("CODE", 1, 2, 3)` |
+| Pytest | `@qase.project_id("CODE", [1, 2, 3])` |
 | Behave | `@qase.project_id.CODE:1,2,3` |
 | Robot Framework | `Q-PROJECT.CODE-1,2,3` |
 | Tavern | `QaseProjectID.CODE=1,2,3` in test name |
@@ -159,6 +161,8 @@ See details: [Pytest](../qase-pytest/docs/MULTI_PROJECT.md) | [Behave](../qase-b
 | Driver | `report.driver` | `QASE_REPORT_DRIVER` | `local` |
 | Report path | `report.connection.path` | `QASE_REPORT_CONNECTION_PATH` | `./build/qase-report` |
 | Report format | `report.connection.format` | `QASE_REPORT_CONNECTION_FORMAT` | `json` |
+
+`report.connection.local.path` and `report.connection.local.format` are also accepted. If both forms are set, `report.connection.path` and `report.connection.format` win.
 
 ### Logging Options
 
@@ -174,8 +178,10 @@ See details: [Pytest](../qase-pytest/docs/MULTI_PROJECT.md) | [Behave](../qase-b
 | Description | Config file | Environment variable | CLI | Default |
 |-------------|-------------|---------------------|-----|---------|
 | Capture logs | `framework.pytest.captureLogs` | `QASE_PYTEST_CAPTURE_LOGS` | `--qase-pytest-capture-logs` | `False` |
-| XFail status (failed) | `framework.pytest.xfailStatus.xfail` | `QASE_PYTEST_XFAIL_STATUS_XFAIL` | `--qase-pytest-xfail-status-xfail` | `Skipped` |
-| XFail status (passed) | `framework.pytest.xfailStatus.xpass` | `QASE_PYTEST_XFAIL_STATUS_XPASS` | `--qase-pytest-xfail-status-xpass` | `Passed` |
+| XFail status (failed) | `framework.pytest.xfailStatus.xfail` | `QASE_PYTEST_XFAIL_STATUS_XFAIL` | `--qase-pytest-xfail-status-xfail` | `skipped` |
+| XFail status (passed) | `framework.pytest.xfailStatus.xpass` | `QASE_PYTEST_XFAIL_STATUS_XPASS` | `--qase-pytest-xfail-status-xpass` | `passed` |
+
+XFail status values are sent as given and are not validated. Use lowercase status names such as `skipped`.
 
 #### Behave, Robot Framework, Tavern
 
@@ -278,7 +284,7 @@ export QASE_PYTEST_CAPTURE_LOGS="true"
 
 ## Profilers
 
-Profilers automatically track operations during test execution and send them as steps to Qase TestOps.
+Profilers automatically track operations during test execution and send them as steps to Qase TestOps. Only qase-pytest supports profilers; the other reporters ignore this setting.
 
 | Profiler | Description | Documentation |
 |----------|-------------|---------------|
@@ -331,7 +337,7 @@ Allows changing test result status before sending to Qase:
 }
 ```
 
-**Available statuses:** `passed`, `failed`, `skipped`, `invalid`
+**Available statuses:** `passed`, `failed`, `skipped`, `disabled`, `blocked`, `invalid`
 
 ### Status Filtering
 
@@ -418,6 +424,14 @@ error naming how many results were lost and **does not mark the run complete**.
 An open run is the signal that its data is incomplete; a completed run over
 partial results would look trustworthy and not be. In `testops_multi` mode this
 is per project — one project's failure does not stop the others completing.
+
+With pytest-xdist (qase-pytest and qase-tavern), worker processes pass their
+losses to the main process, so the run is left open as well. The fallback
+report is not written for those results, because the workers hold them.
+With pabot and BehaveX this check is not reliable: the process that completes
+the run does not know about results that other processes failed to send. pabot
+completes the run in the process that receives the last test, which can happen
+while other processes are still sending results.
 
 ```json
 {
