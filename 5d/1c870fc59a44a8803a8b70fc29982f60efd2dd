@@ -1,0 +1,35 @@
+qase-api-client/docs/TestCase.md
+  s_1029e32513ae75::t_e584e89a43d1a5 19
+qase-api-client/docs/TestCaseCreate.md
+  s_1029e32513ae75::t_9e78ec5dcfa49f 18
+qase-api-client/docs/TestCaseUpdate.md
+  s_1029e32513ae75::t_f769ba59968859 18
+qase-api-client/docs/TestCasebulkCasesInner.md
+  s_1029e32513ae75::t_caa47b98afb891 18
+qase-api-client/pyproject.toml
+  s_1029e32513ae75::t_d9b5e07c5b9f8d 7
+qase-api-client/src/qase/api_client_v1/models/test_case.py
+  s_1029e32513ae75::t_f4d433d08b65ae 50,73,221
+qase-api-client/src/qase/api_client_v1/models/test_case_create.py
+  s_1029e32513ae75::t_0e093426ca99e8 44,60,155
+qase-api-client/src/qase/api_client_v1/models/test_case_update.py
+  s_1029e32513ae75::t_b5eeeba51531d3 44,58,153
+qase-api-client/src/qase/api_client_v1/models/test_casebulk_cases_inner.py
+  s_1029e32513ae75::t_df3b35d1b0bf42 44,61,161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d1c870fc59a44a8803a8b70fc29982f60efd2dd",
+  "prompts": {},
+  "sessions": {
+    "s_1029e32513ae75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a400ef28-b0c8-4e9d-9e08-1196781f5911",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
