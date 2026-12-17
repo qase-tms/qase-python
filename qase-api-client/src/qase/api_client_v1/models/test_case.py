@@ -47,6 +47,7 @@ class TestCase(BaseModel):
     type: Optional[StrictInt] = None
     layer: Optional[StrictInt] = None
     is_flaky: Optional[StrictInt] = None
+    is_muted: Optional[StrictBool] = None
     behavior: Optional[StrictInt] = None
     automation: Optional[StrictInt] = Field(default=None, description="Deprecated, use `isManual` and `isToBeAutomated` instead. Encodes the test case automation state as a single integer: `0` = manual, `1` = manual planned to be automated, `2` = automated.")
     is_manual: Optional[StrictBool] = Field(default=None, description="`true` if the case is manual, `false` if it is automated. Combined with `isToBeAutomated`, replaces the deprecated `automation` field.", alias="isManual")
@@ -69,7 +70,7 @@ class TestCase(BaseModel):
     created: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `created_at` property instead.", json_schema_extra={"examples": ["2021-12-30T19:23:59.000000Z"]})
     updated: Optional[StrictStr] = Field(default=None, description="Deprecated, use the `updated_at` property instead.", json_schema_extra={"examples": ["2021-12-30T19:23:59.000000Z"]})
     external_issues: Optional[List[ExternalIssue]] = None
-    __properties: ClassVar[List[str]] = ["id", "position", "title", "description", "preconditions", "postconditions", "severity", "priority", "type", "layer", "is_flaky", "behavior", "automation", "isManual", "isToBeAutomated", "status", "milestone_id", "suite_id", "custom_fields", "attachments", "steps_type", "steps", "params", "parameters", "tags", "member_id", "author_id", "created_at", "updated_at", "deleted", "created", "updated", "external_issues"]
+    __properties: ClassVar[List[str]] = ["id", "position", "title", "description", "preconditions", "postconditions", "severity", "priority", "type", "layer", "is_flaky", "is_muted", "behavior", "automation", "isManual", "isToBeAutomated", "status", "milestone_id", "suite_id", "custom_fields", "attachments", "steps_type", "steps", "params", "parameters", "tags", "member_id", "author_id", "created_at", "updated_at", "deleted", "created", "updated", "external_issues"]
 
     @field_validator('steps_type')
     def steps_type_validate_enum(cls, value):
@@ -217,6 +218,7 @@ class TestCase(BaseModel):
             "type": obj.get("type"),
             "layer": obj.get("layer"),
             "is_flaky": obj.get("is_flaky"),
+            "is_muted": obj.get("is_muted"),
             "behavior": obj.get("behavior"),
             "automation": obj.get("automation"),
             "isManual": obj.get("isManual"),

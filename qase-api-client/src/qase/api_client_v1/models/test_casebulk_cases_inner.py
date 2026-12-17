@@ -41,6 +41,7 @@ class TestCasebulkCasesInner(BaseModel):
     type: Optional[StrictInt] = None
     layer: Optional[StrictInt] = None
     is_flaky: Optional[StrictInt] = None
+    is_muted: Optional[StrictBool] = None
     suite_id: Optional[StrictInt] = None
     milestone_id: Optional[StrictInt] = None
     automation: Optional[StrictInt] = Field(default=None, description="Deprecated, use `isManual` and `isToBeAutomated` instead. Encodes the test case automation state as a single integer: `0` = manual, `1` = manual planned to be automated, `2` = automated. If both `automation` and `isManual`/`isToBeAutomated` are provided, `isManual` and `isToBeAutomated` take precedence.")
@@ -57,7 +58,7 @@ class TestCasebulkCasesInner(BaseModel):
     created_at: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
     id: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["description", "preconditions", "postconditions", "title", "severity", "priority", "behavior", "type", "layer", "is_flaky", "suite_id", "milestone_id", "automation", "isManual", "isToBeAutomated", "status", "steps_type", "attachments", "steps", "tags", "params", "parameters", "custom_field", "created_at", "updated_at", "id"]
+    __properties: ClassVar[List[str]] = ["description", "preconditions", "postconditions", "title", "severity", "priority", "behavior", "type", "layer", "is_flaky", "is_muted", "suite_id", "milestone_id", "automation", "isManual", "isToBeAutomated", "status", "steps_type", "attachments", "steps", "tags", "params", "parameters", "custom_field", "created_at", "updated_at", "id"]
 
     @field_validator('steps_type')
     def steps_type_validate_enum(cls, value):
@@ -157,6 +158,7 @@ class TestCasebulkCasesInner(BaseModel):
             "type": obj.get("type"),
             "layer": obj.get("layer"),
             "is_flaky": obj.get("is_flaky"),
+            "is_muted": obj.get("is_muted"),
             "suite_id": obj.get("suite_id"),
             "milestone_id": obj.get("milestone_id"),
             "automation": obj.get("automation"),
