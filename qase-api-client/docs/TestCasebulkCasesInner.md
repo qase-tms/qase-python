@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **type** | **int** |  | [optional] 
 **layer** | **int** |  | [optional] 
 **is_flaky** | **int** |  | [optional] 
+**is_muted** | **bool** |  | [optional] 
 **suite_id** | **int** |  | [optional] 
 **milestone_id** | **int** |  | [optional] 
 **automation** | **int** | Deprecated, use &#x60;isManual&#x60; and &#x60;isToBeAutomated&#x60; instead. Encodes the test case automation state as a single integer: &#x60;0&#x60; &#x3D; manual, &#x60;1&#x60; &#x3D; manual planned to be automated, &#x60;2&#x60; &#x3D; automated. If both &#x60;automation&#x60; and &#x60;isManual&#x60;/&#x60;isToBeAutomated&#x60; are provided, &#x60;isManual&#x60; and &#x60;isToBeAutomated&#x60; take precedence. | [optional] 
