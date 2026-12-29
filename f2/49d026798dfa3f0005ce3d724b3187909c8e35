@@ -1,0 +1,51 @@
+qase-api-client/docs/ReviewComment.md
+  s_284cb01ff68d9a::t_35c05e781a71be 1-34
+qase-api-client/docs/ReviewCommentCreate.md
+  s_284cb01ff68d9a::t_a867c7f2031ccc 1-30
+qase-api-client/docs/ReviewCommentListResponse.md
+  s_284cb01ff68d9a::t_ca456801eeaa2b 1-30
+qase-api-client/docs/ReviewCommentListResponseAllOfResult.md
+  s_284cb01ff68d9a::t_95d08212cfe2b4 1-32
+qase-api-client/docs/ReviewCommentResponse.md
+  s_284cb01ff68d9a::t_c03a8fade1d11b 1-30
+qase-api-client/docs/ReviewCommentUpdate.md
+  s_284cb01ff68d9a::t_b9196cbd3e48a6 1-31
+qase-api-client/docs/ReviewsApi.md
+  s_284cb01ff68d9a::t_ce651d039f1177 9,11,13,16,203-298,390-481,571-663,862-959
+qase-api-client/pyproject.toml
+  s_284cb01ff68d9a::t_713e9805ed26d2 7
+qase-api-client/src/qase/api_client_v1/__init__.py
+  s_284cb01ff68d9a::t_df88b8aab20b69 153-158,382-387
+qase-api-client/src/qase/api_client_v1/api/reviews_api.py
+  s_284cb01ff68d9a::t_6e8fbb9388486c 23,27-30,675,679,692-693,695,701-702,725,728,736,757,761,774-775,777,783-784,807,810,818,839,843,857,859,865-866,889,892,900,916,920,950-951,962-974,982-983,1000,1016-1017,1019,1047,1057,1063,1078,1094-1095,1097,1125,1135,1141,1156,1173,1175,1203,1213,1219,1229,1279,1297,1300-1301,1314-1315,1317,1321-1324,1347,1349-1350,1358,1378,1381-1382,1395-1396,1398,1402-1405,1428,1430-1431,1439,1459,1462-1463,1477,1479,1483-1486,1509,1511-1512,1520,1535,1538-1539,1563-1566,1588-1589,1606,1622-1623,1625-2745,2803,2807,2824,2881-3131,3140,3144-3145,3159,3161,3167-3170,3193,3196-3197,3205,3221,3225-3226,3252-3253,3258-3259,3291
+qase-api-client/src/qase/api_client_v1/models/__init__.py
+  s_284cb01ff68d9a::t_6ba21925843d7b 120-125
+qase-api-client/src/qase/api_client_v1/models/review_comment.py
+  s_284cb01ff68d9a::t_287948a80f71cf 1-108
+qase-api-client/src/qase/api_client_v1/models/review_comment_create.py
+  s_284cb01ff68d9a::t_f73b7cbdee37fd 1-92
+qase-api-client/src/qase/api_client_v1/models/review_comment_list_response.py
+  s_284cb01ff68d9a::t_bcf531d17263cc 1-95
+qase-api-client/src/qase/api_client_v1/models/review_comment_list_response_all_of_result.py
+  s_284cb01ff68d9a::t_1a057ad8d20738 1-102
+qase-api-client/src/qase/api_client_v1/models/review_comment_response.py
+  s_284cb01ff68d9a::t_99cd885d77373a 1-95
+qase-api-client/src/qase/api_client_v1/models/review_comment_update.py
+  s_284cb01ff68d9a::t_de367bf90f7f70 1-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f249d026798dfa3f0005ce3d724b3187909c8e35",
+  "prompts": {},
+  "sessions": {
+    "s_284cb01ff68d9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d11c8233-e1c7-487d-8dff-b0cf94797693",
+        "model": "unknown"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
