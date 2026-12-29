@@ -150,6 +150,12 @@ __all__ = [
     "ReviewBulkResponseAllOfResult",
     "ReviewBulkResponseAllOfResultItems",
     "ReviewCaseData",
+    "ReviewComment",
+    "ReviewCommentCreate",
+    "ReviewCommentListResponse",
+    "ReviewCommentListResponseAllOfResult",
+    "ReviewCommentResponse",
+    "ReviewCommentUpdate",
     "ReviewCreate",
     "ReviewDetailed",
     "ReviewListResponse",
@@ -373,6 +379,12 @@ from qase.api_client_v1.models.review_bulk_response import ReviewBulkResponse as
 from qase.api_client_v1.models.review_bulk_response_all_of_result import ReviewBulkResponseAllOfResult as ReviewBulkResponseAllOfResult
 from qase.api_client_v1.models.review_bulk_response_all_of_result_items import ReviewBulkResponseAllOfResultItems as ReviewBulkResponseAllOfResultItems
 from qase.api_client_v1.models.review_case_data import ReviewCaseData as ReviewCaseData
+from qase.api_client_v1.models.review_comment import ReviewComment as ReviewComment
+from qase.api_client_v1.models.review_comment_create import ReviewCommentCreate as ReviewCommentCreate
+from qase.api_client_v1.models.review_comment_list_response import ReviewCommentListResponse as ReviewCommentListResponse
+from qase.api_client_v1.models.review_comment_list_response_all_of_result import ReviewCommentListResponseAllOfResult as ReviewCommentListResponseAllOfResult
+from qase.api_client_v1.models.review_comment_response import ReviewCommentResponse as ReviewCommentResponse
+from qase.api_client_v1.models.review_comment_update import ReviewCommentUpdate as ReviewCommentUpdate
 from qase.api_client_v1.models.review_create import ReviewCreate as ReviewCreate
 from qase.api_client_v1.models.review_detailed import ReviewDetailed as ReviewDetailed
 from qase.api_client_v1.models.review_list_response import ReviewListResponse as ReviewListResponse
