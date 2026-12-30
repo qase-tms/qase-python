@@ -117,6 +117,12 @@ from qase.api_client_v1.models.review_bulk_response import ReviewBulkResponse
 from qase.api_client_v1.models.review_bulk_response_all_of_result import ReviewBulkResponseAllOfResult
 from qase.api_client_v1.models.review_bulk_response_all_of_result_items import ReviewBulkResponseAllOfResultItems
 from qase.api_client_v1.models.review_case_data import ReviewCaseData
+from qase.api_client_v1.models.review_comment import ReviewComment
+from qase.api_client_v1.models.review_comment_create import ReviewCommentCreate
+from qase.api_client_v1.models.review_comment_list_response import ReviewCommentListResponse
+from qase.api_client_v1.models.review_comment_list_response_all_of_result import ReviewCommentListResponseAllOfResult
+from qase.api_client_v1.models.review_comment_response import ReviewCommentResponse
+from qase.api_client_v1.models.review_comment_update import ReviewCommentUpdate
 from qase.api_client_v1.models.review_create import ReviewCreate
 from qase.api_client_v1.models.review_detailed import ReviewDetailed
 from qase.api_client_v1.models.review_list_response import ReviewListResponse

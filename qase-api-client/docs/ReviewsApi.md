@@ -6,10 +6,14 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**bulk_create_reviews**](ReviewsApi.md#bulk_create_reviews) | **POST** /review/{code}/bulk | Create reviews in bulk
 [**create_review**](ReviewsApi.md#create_review) | **POST** /review/{code} | Create a new review
+[**create_review_comment**](ReviewsApi.md#create_review_comment) | **POST** /review/{code}/{id}/comment | Create a new review comment
 [**delete_review**](ReviewsApi.md#delete_review) | **DELETE** /review/{code}/{id} | Delete review
+[**delete_review_comment**](ReviewsApi.md#delete_review_comment) | **DELETE** /review/{code}/{id}/comment/{hash} | Delete review comment
 [**get_review**](ReviewsApi.md#get_review) | **GET** /review/{code}/{id} | Get a specific review
+[**get_review_comments**](ReviewsApi.md#get_review_comments) | **GET** /review/{code}/{id}/comment | Get all review comments
 [**get_reviews**](ReviewsApi.md#get_reviews) | **GET** /review/{code} | Get all reviews
 [**update_review**](ReviewsApi.md#update_review) | **PATCH** /review/{code}/{id} | Update review
+[**update_review_comment**](ReviewsApi.md#update_review_comment) | **PATCH** /review/{code}/{id}/comment/{hash} | Update review comment
 
 
 # **bulk_create_reviews**
@@ -196,6 +200,102 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **create_review_comment**
+> ReviewCommentResponse create_review_comment(code, id, review_comment_create)
+
+Create a new review comment
+
+This method allows to add a comment to a review.
+
+Returns an error if test case review is disabled in the project settings,
+if the review is not open, or if an attachment hash does not exist or
+belongs to another project.
+
+
+### Example
+
+* Api Key Authentication (TokenAuth):
+
+```python
+import qase.api_client_v1
+from qase.api_client_v1.models.review_comment_create import ReviewCommentCreate
+from qase.api_client_v1.models.review_comment_response import ReviewCommentResponse
+from qase.api_client_v1.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.qase.io/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = qase.api_client_v1.Configuration(
+    host = "https://api.qase.io/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TokenAuth
+configuration.api_key['TokenAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TokenAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with qase.api_client_v1.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = qase.api_client_v1.ReviewsApi(api_client)
+    code = 'code_example' # str | Code of project, where to search entities.
+    id = 56 # int | Identifier.
+    review_comment_create = qase.api_client_v1.ReviewCommentCreate() # ReviewCommentCreate | 
+
+    try:
+        # Create a new review comment
+        api_response = api_instance.create_review_comment(code, id, review_comment_create)
+        print("The response of ReviewsApi->create_review_comment:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReviewsApi->create_review_comment: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **code** | **str**| Code of project, where to search entities. | 
+ **id** | **int**| Identifier. | 
+ **review_comment_create** | [**ReviewCommentCreate**](ReviewCommentCreate.md)|  | 
+
+### Return type
+
+[**ReviewCommentResponse**](ReviewCommentResponse.md)
+
+### Authorization
+
+[TokenAuth](../README.md#TokenAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A review comment. |  -  |
+**400** | Bad Request. |  -  |
+**401** | Unauthorized. |  -  |
+**402** | Payment Required. |  -  |
+**403** | Forbidden. |  -  |
+**404** | Not Found. |  -  |
+**422** | Unprocessable Entity. |  -  |
+**429** | Too Many Requests. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **delete_review**
 > IdResponse delete_review(code, id)
 
@@ -287,6 +387,98 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **delete_review_comment**
+> HashResponse delete_review_comment(code, id, hash)
+
+Delete review comment
+
+This method allows to delete a review comment.
+
+Returns an error if test case review is disabled in the project settings.
+
+
+### Example
+
+* Api Key Authentication (TokenAuth):
+
+```python
+import qase.api_client_v1
+from qase.api_client_v1.models.hash_response import HashResponse
+from qase.api_client_v1.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.qase.io/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = qase.api_client_v1.Configuration(
+    host = "https://api.qase.io/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TokenAuth
+configuration.api_key['TokenAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TokenAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with qase.api_client_v1.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = qase.api_client_v1.ReviewsApi(api_client)
+    code = 'code_example' # str | Code of project, where to search entities.
+    id = 56 # int | Identifier.
+    hash = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Comment hash.
+
+    try:
+        # Delete review comment
+        api_response = api_instance.delete_review_comment(code, id, hash)
+        print("The response of ReviewsApi->delete_review_comment:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReviewsApi->delete_review_comment: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **code** | **str**| Code of project, where to search entities. | 
+ **id** | **int**| Identifier. | 
+ **hash** | **UUID**| Comment hash. | 
+
+### Return type
+
+[**HashResponse**](HashResponse.md)
+
+### Authorization
+
+[TokenAuth](../README.md#TokenAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A result. |  -  |
+**400** | Bad Request. |  -  |
+**401** | Unauthorized. |  -  |
+**402** | Payment Required. |  -  |
+**403** | Forbidden. |  -  |
+**404** | Not Found. |  -  |
+**429** | Too Many Requests. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_review**
 > ReviewResponse get_review(code, id)
 
@@ -367,6 +559,99 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A Review. |  -  |
+**400** | Bad Request. |  -  |
+**401** | Unauthorized. |  -  |
+**402** | Payment Required. |  -  |
+**403** | Forbidden. |  -  |
+**404** | Not Found. |  -  |
+**429** | Too Many Requests. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_review_comments**
+> ReviewCommentListResponse get_review_comments(code, id, limit=limit, offset=offset)
+
+Get all review comments
+
+This method allows to retrieve the comments of a specific review,
+newest first. Deleted comments are not returned.
+
+
+### Example
+
+* Api Key Authentication (TokenAuth):
+
+```python
+import qase.api_client_v1
+from qase.api_client_v1.models.review_comment_list_response import ReviewCommentListResponse
+from qase.api_client_v1.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.qase.io/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = qase.api_client_v1.Configuration(
+    host = "https://api.qase.io/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TokenAuth
+configuration.api_key['TokenAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TokenAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with qase.api_client_v1.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = qase.api_client_v1.ReviewsApi(api_client)
+    code = 'code_example' # str | Code of project, where to search entities.
+    id = 56 # int | Identifier.
+    limit = 10 # int | A number of entities in result set. (optional) (default to 10)
+    offset = 0 # int | How many entities should be skipped. (optional) (default to 0)
+
+    try:
+        # Get all review comments
+        api_response = api_instance.get_review_comments(code, id, limit=limit, offset=offset)
+        print("The response of ReviewsApi->get_review_comments:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReviewsApi->get_review_comments: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **code** | **str**| Code of project, where to search entities. | 
+ **id** | **int**| Identifier. | 
+ **limit** | **int**| A number of entities in result set. | [optional] [default to 10]
+ **offset** | **int**| How many entities should be skipped. | [optional] [default to 0]
+
+### Return type
+
+[**ReviewCommentListResponse**](ReviewCommentListResponse.md)
+
+### Authorization
+
+[TokenAuth](../README.md#TokenAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A list of review comments. |  -  |
 **400** | Bad Request. |  -  |
 **401** | Unauthorized. |  -  |
 **402** | Payment Required. |  -  |
@@ -564,6 +849,104 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | A result. |  -  |
+**400** | Bad Request. |  -  |
+**401** | Unauthorized. |  -  |
+**402** | Payment Required. |  -  |
+**403** | Forbidden. |  -  |
+**404** | Not Found. |  -  |
+**422** | Unprocessable Entity. |  -  |
+**429** | Too Many Requests. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_review_comment**
+> ReviewCommentResponse update_review_comment(code, id, hash, review_comment_update)
+
+Update review comment
+
+This method allows to update the content and/or the attachments of a
+review comment. Fields that are not sent keep their current values.
+
+Returns an error if test case review is disabled in the project settings,
+or if an attachment hash does not exist or belongs to another project.
+
+
+### Example
+
+* Api Key Authentication (TokenAuth):
+
+```python
+import qase.api_client_v1
+from qase.api_client_v1.models.review_comment_response import ReviewCommentResponse
+from qase.api_client_v1.models.review_comment_update import ReviewCommentUpdate
+from qase.api_client_v1.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.qase.io/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = qase.api_client_v1.Configuration(
+    host = "https://api.qase.io/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TokenAuth
+configuration.api_key['TokenAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TokenAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with qase.api_client_v1.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = qase.api_client_v1.ReviewsApi(api_client)
+    code = 'code_example' # str | Code of project, where to search entities.
+    id = 56 # int | Identifier.
+    hash = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Comment hash.
+    review_comment_update = qase.api_client_v1.ReviewCommentUpdate() # ReviewCommentUpdate | 
+
+    try:
+        # Update review comment
+        api_response = api_instance.update_review_comment(code, id, hash, review_comment_update)
+        print("The response of ReviewsApi->update_review_comment:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReviewsApi->update_review_comment: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **code** | **str**| Code of project, where to search entities. | 
+ **id** | **int**| Identifier. | 
+ **hash** | **UUID**| Comment hash. | 
+ **review_comment_update** | [**ReviewCommentUpdate**](ReviewCommentUpdate.md)|  | 
+
+### Return type
+
+[**ReviewCommentResponse**](ReviewCommentResponse.md)
+
+### Authorization
+
+[TokenAuth](../README.md#TokenAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | A review comment. |  -  |
 **400** | Bad Request. |  -  |
 **401** | Unauthorized. |  -  |
 **402** | Payment Required. |  -  |
